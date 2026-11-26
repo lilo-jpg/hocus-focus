@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hocus Focus — Creative & Side-Project Tracker</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Instrument Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // Configure Tailwind theme tokens for a warm, focused creative studio look
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+          },
+          colors: {
+            studio: {
+              bg: 'var(--hf-bg)',
+              card: 'var(--hf-card)',
+              ink: 'var(--hf-ink)',
+              muted: 'var(--hf-muted)',
+              border: 'var(--hf-border)',
+              accent: 'var(--hf-accent)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --hf-bg: #FAF9F6;
+      --hf-card: #FFFFFF;
+      --hf-ink: #1C1917;
+      --hf-muted: #78716C;
+      --hf-border: #E7E5E4;
+      --hf-accent: #D97706;
+      --hf-pattern: none;
+      --hf-pattern-size: auto;
+      --hf-pattern-repeat: repeat;
+    }
+
+    body[data-theme="dark"] {
+      --hf-bg: #12100E;
+      --hf-card: #1C1917;
+      --hf-ink: #F5F5F4;
+      --hf-muted: #A8A29E;
+      --hf-border: #292524;
+      --hf-accent: #F59E0B;
+    }
+
+    /* ==================== STYLE BACKGROUNDS WITH CUSTOM SVG PATTERNS (LIGHT & DARK) ==================== */
+    body[data-theme="light"][data-style="none"],
+    body[data-theme="dark"][data-style="none"] {
+      --hf-pattern: none;
+      --hf-pattern-size: auto;
+      --hf-pattern-repeat: repeat;
+    }
+
+    /* Y2K */
+    body[data-theme="light"][data-style="y2k"] {
+      --hf-bg: #F4F7FF;
+      --hf-card: rgba(255, 255, 255, 0.92);
+      --hf-ink: #17153B;
+      --hf-muted: #5C5470;
+      --hf-border: #C7D2FE;
+      --hf-accent: #EC4899;
+      --hf-pattern-size: 160px 160px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 16 C37 29, 41 33, 54 34 C41 35, 37 39, 36 52 C35 39, 31 35, 18 34 C31 33, 35 29, 36 16 Z' fill='%23ec4899' fill-opacity='0.22' stroke='%23db2777' stroke-opacity='0.35' stroke-width='1.2'/%3E%3Cpath d='M122 98 C122.7 106, 125 108.3, 133 109 C125 109.7, 122.7 112, 122 120 C121.3 112, 119 109.7, 111 109 C119 108.3, 121.3 106, 122 98 Z' fill='%230ea5e9' fill-opacity='0.24' stroke='%230284c7' stroke-opacity='0.36' stroke-width='1.1'/%3E%3Cellipse cx='116' cy='40' rx='22' ry='8' transform='rotate(-22 116 40)' stroke='%238b5cf6' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Ccircle cx='116' cy='40' r='3' fill='%23a855f7' fill-opacity='0.3'/%3E%3Ccircle cx='44' cy='124' r='11' stroke='%2338bdf8' stroke-opacity='0.28' stroke-width='1.2' stroke-dasharray='3 3'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 18% 15%, rgba(236, 72, 153, 0.16), transparent 38%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.18), transparent 40%);
+    }
+    body[data-theme="dark"][data-style="y2k"] {
+      --hf-bg: #0B091A;
+      --hf-card: rgba(24, 18, 48, 0.9);
+      --hf-ink: #F5F3FF;
+      --hf-muted: #A78BFA;
+      --hf-border: #3B2F63;
+      --hf-accent: #F472B6;
+      --hf-pattern-size: 160px 160px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36 16 C37 29, 41 33, 54 34 C41 35, 37 39, 36 52 C35 39, 31 35, 18 34 C31 33, 35 29, 36 16 Z' fill='%23f472b6' fill-opacity='0.22' stroke='%23f472b6' stroke-opacity='0.42' stroke-width='1.2'/%3E%3Cpath d='M122 98 C122.7 106, 125 108.3, 133 109 C125 109.7, 122.7 112, 122 120 C121.3 112, 119 109.7, 111 109 C119 108.3, 121.3 106, 122 98 Z' fill='%2322d3ee' fill-opacity='0.22' stroke='%2322d3ee' stroke-opacity='0.42' stroke-width='1.1'/%3E%3Cellipse cx='116' cy='40' rx='22' ry='8' transform='rotate(-22 116 40)' stroke='%23c084fc' stroke-opacity='0.34' stroke-width='1.2'/%3E%3Ccircle cx='116' cy='40' r='3' fill='%23e879f9' fill-opacity='0.45'/%3E%3Ccircle cx='44' cy='124' r='11' stroke='%2338bdf8' stroke-opacity='0.32' stroke-width='1.2' stroke-dasharray='3 3'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 15% 18%, rgba(236, 72, 153, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 22%, rgba(34, 211, 238, 0.18), transparent 42%);
+    }
+
+    /* Cybersigilism */
+    body[data-theme="light"][data-style="cybersigilism"] {
+      --hf-bg: #F3F4F8;
+      --hf-card: rgba(255, 255, 255, 0.93);
+      --hf-ink: #0F172A;
+      --hf-muted: #475569;
+      --hf-border: #CBD5E1;
+      --hf-accent: #0284C7;
+      --hf-pattern-size: 180px 180px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%230f172a' fill-opacity='0.14' stroke='%230284c7' stroke-opacity='0.22' stroke-width='0.9'%3E%3Cpath d='M90 12 C96 42, 114 60, 144 66 C114 72, 96 90, 90 120 C84 90, 66 72, 36 66 C66 60, 84 42, 90 12 Z M90 36 C87 54, 76 63, 58 66 C76 69, 87 78, 90 96 C93 78, 104 69, 122 66 C104 63, 93 54, 90 36 Z'/%3E%3Cpath d='M24 138 Q46 118 68 142 Q46 162 24 138 Z M112 138 Q134 114 156 138 Q134 162 112 138 Z'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.09), transparent 55%);
+    }
+    body[data-theme="dark"][data-style="cybersigilism"] {
+      --hf-bg: #07090F;
+      --hf-card: rgba(15, 20, 34, 0.92);
+      --hf-ink: #F1F5F9;
+      --hf-muted: #94A3B8;
+      --hf-border: #1E293B;
+      --hf-accent: #38BDF8;
+      --hf-pattern-size: 180px 180px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23e2e8f0' fill-opacity='0.13' stroke='%2338bdf8' stroke-opacity='0.28' stroke-width='0.9'%3E%3Cpath d='M90 12 C96 42, 114 60, 144 66 C114 72, 96 90, 90 120 C84 90, 66 72, 36 66 C66 60, 84 42, 90 12 Z M90 36 C87 54, 76 63, 58 66 C76 69, 87 78, 90 96 C93 78, 104 69, 122 66 C104 63, 93 54, 90 36 Z'/%3E%3Cpath d='M24 138 Q46 118 68 142 Q46 162 24 138 Z M112 138 Q134 114 156 138 Q134 162 112 138 Z'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 75% 15%, rgba(56, 189, 248, 0.16), transparent 45%);
+    }
+
+    /* Line Art */
+    body[data-theme="light"][data-style="line-art"] {
+      --hf-bg: #FCFBF7;
+      --hf-card: rgba(255, 255, 255, 0.95);
+      --hf-ink: #18181B;
+      --hf-muted: #52525B;
+      --hf-border: #D4D4D8;
+      --hf-accent: #18181B;
+      --hf-pattern-size: 150px 150px;
+      --hf-pattern-repeat: repeat;
+      --hf-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%2318181b' stroke-opacity='0.14' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 118 C36 82, 64 56, 108 32'/%3E%3Cpath d='M52 84 C44 68, 52 54, 68 56 C66 72, 58 80, 52 84 Z'/%3E%3Cpath d='M76 62 C74 44, 86 34, 102 40 C96 54, 86 62, 76 62 Z'/%3E%3Ccircle cx='116' cy='112' r='16'/%3E%3Cpath d='M104 112 Q116 96 128 112 Q116 128 104 112 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    body[data-theme="dark"][data-style="line-art"] {
+      --hf-bg: #111113;
+      --hf-card: rgba(24, 24, 27, 0.94);
+      --hf-ink: #FAFAFA;
+      --hf-muted: #A1A1AA;
+      --hf-border: #27272A;
+      --hf-accent: #E4E4E7;
+      --hf-pattern-size: 150px 150px;
+      --hf-pattern-repeat: repeat;
+      --hf-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23fafafa' stroke-opacity='0.14' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 118 C36 82, 64 56, 108 32'/%3E%3Cpath d='M52 84 C44 68, 52 54, 68 56 C66 72, 58 80, 52 84 Z'/%3E%3Cpath d='M76 62 C74 44, 86 34, 102 40 C96 54, 86 62, 76 62 Z'/%3E%3Ccircle cx='116' cy='112' r='16'/%3E%3Cpath d='M104 112 Q116 96 128 112 Q116 128 104 112 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Nightcore */
+    body[data-theme="light"][data-style="nightcore"] {
+      --hf-bg: #FFF1F8;
+      --hf-card: rgba(255, 255, 255, 0.92);
+      --hf-ink: #2E1065;
+      --hf-muted: #701A75;
+      --hf-border: #FBCFE8;
+      --hf-accent: #E11D48;
+      --hf-pattern-size: 160px 160px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M24 44 L24 64 M34 34 L34 74 M44 26 L44 82 M54 38 L54 70 M64 48 L64 60' stroke='%23e11d48' stroke-opacity='0.24' stroke-width='2.4'/%3E%3Cpath d='M96 112 C110 96, 128 92, 142 96 C128 104, 120 112, 114 122 C108 116, 102 114, 96 112 Z' fill='%23c026d3' fill-opacity='0.18' stroke='%23c026d3' stroke-opacity='0.3' stroke-width='1.1'/%3E%3Cpath d='M20 132 L140 132' stroke='%23f43f5e' stroke-opacity='0.16' stroke-width='1.2' stroke-dasharray='18 8 6 8'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 20% 20%, rgba(244, 63, 94, 0.16), transparent 42%);
+    }
+    body[data-theme="dark"][data-style="nightcore"] {
+      --hf-bg: #13061E;
+      --hf-card: rgba(31, 11, 48, 0.92);
+      --hf-ink: #FDF4FF;
+      --hf-muted: #E879F9;
+      --hf-border: #4A156B;
+      --hf-accent: #FF2E93;
+      --hf-pattern-size: 160px 160px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M24 44 L24 64 M34 34 L34 74 M44 26 L44 82 M54 38 L54 70 M64 48 L64 60' stroke='%23ff2e93' stroke-opacity='0.32' stroke-width='2.4'/%3E%3Cpath d='M96 112 C110 96, 128 92, 142 96 C128 104, 120 112, 114 122 C108 116, 102 114, 96 112 Z' fill='%23e879f9' fill-opacity='0.22' stroke='%23e879f9' stroke-opacity='0.38' stroke-width='1.1'/%3E%3Cpath d='M20 132 L140 132' stroke='%23f472b6' stroke-opacity='0.22' stroke-width='1.2' stroke-dasharray='18 8 6 8'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 20% 15%, rgba(255, 46, 147, 0.24), transparent 44%);
+    }
+
+    /* Magyar népmesék */
+    body[data-theme="light"][data-style="magyar-nepmesek"] {
+      --hf-bg: #FFF9EB;
+      --hf-card: rgba(255, 253, 247, 0.95);
+      --hf-ink: #2C1810;
+      --hf-muted: #7C2D12;
+      --hf-border: #FCD34D;
+      --hf-accent: #DC2626;
+      --hf-pattern-size: 180px 180px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M46 92 C46 72, 62 64, 62 46 C50 52, 44 62, 46 74 C48 62, 42 52, 30 46 C30 64, 46 72, 46 92 Z' fill='%23dc2626' fill-opacity='0.14' stroke='%23b91c1c' stroke-opacity='0.28' stroke-width='1.3'/%3E%3Cpath d='M46 92 C32 108, 22 126, 36 140 C48 152, 68 138, 62 122 C58 112, 46 116, 48 128' stroke='%2315803d' stroke-opacity='0.26' stroke-width='1.5'/%3E%3Ccircle cx='130' cy='52' r='14' stroke='%23d97706' stroke-opacity='0.28' stroke-width='1.3'/%3E%3Cpath d='M130 32 L130 38 M130 66 L130 72 M110 52 L116 52 M144 52 L150 52 M116 38 L120 42 M140 62 L144 66 M144 38 L140 42 M120 62 L116 66' stroke='%23d97706' stroke-opacity='0.28' stroke-width='1.3'/%3E%3Cpath d='M104 128 Q126 106 148 128 Q126 150 104 128 Z' stroke='%231d4ed8' stroke-opacity='0.2' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 10%, rgba(245, 158, 11, 0.16), transparent 45%);
+    }
+    body[data-theme="dark"][data-style="magyar-nepmesek"] {
+      --hf-bg: #1A0E0A;
+      --hf-card: rgba(38, 21, 15, 0.94);
+      --hf-ink: #FEF3C7;
+      --hf-muted: #FBBF24;
+      --hf-border: #78350F;
+      --hf-accent: #F97316;
+      --hf-pattern-size: 180px 180px, 100% 100%;
+      --hf-pattern-repeat: repeat, no-repeat;
+      --hf-pattern:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M46 92 C46 72, 62 64, 62 46 C50 52, 44 62, 46 74 C48 62, 42 52, 30 46 C30 64, 46 72, 46 92 Z' fill='%23ef4444' fill-opacity='0.18' stroke='%23f87171' stroke-opacity='0.34' stroke-width='1.3'/%3E%3Cpath d='M46 92 C32 108, 22 126, 36 140 C48 152, 68 138, 62 122 C58 112, 46 116, 48 128' stroke='%234ade80' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Ccircle cx='130' cy='52' r='14' stroke='%23fbbf24' stroke-opacity='0.34' stroke-width='1.3'/%3E%3Cpath d='M130 32 L130 38 M130 66 L130 72 M110 52 L116 52 M144 52 L150 52 M116 38 L120 42 M140 62 L144 66 M144 38 L140 42 M120 62 L116 66' stroke='%23fbbf24' stroke-opacity='0.34' stroke-width='1.3'/%3E%3Cpath d='M104 128 Q126 106 148 128 Q126 150 104 128 Z' stroke='%2360a5fa' stroke-opacity='0.24' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 12%, rgba(245, 158, 11, 0.2), transparent 45%);
+    }
+
+    body {
+      background-color: var(--hf-bg);
+      background-image: var(--hf-pattern);
+      background-size: var(--hf-pattern-size);
+      background-repeat: var(--hf-pattern-repeat);
+      background-attachment: fixed;
+      color: var(--hf-ink);
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.35);
+      }
+      50% {
+        transform: scale(1.015);
+        box-shadow: 0 0 0 12px rgba(217, 119, 6, 0);
+      }
+    }
+
+    .spotlight-card {
+      animation: spotlightPulse 1.3s ease-in-out 2;
+      border-color: #D97706 !important;
+      background-color: #FFFBEB !important;
+    }
+
+    body[data-theme="dark"] .spotlight-card {
+      background-color: #292014 !important;
+    }
+
+    input[type="range"] {
+      accent-color: var(--hf-ink);
+    }
+  </style>
+</head>
+<body data-theme="light" data-style="none" class="bg-studio-bg text-studio-ink font-sans antialiased min-h-screen flex flex-col selection:bg-amber-200 selection:text-stone-900 transition-colors duration-200">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-studio-bg/90 backdrop-blur-md border-b border-studio-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+          <h1 class="font-serif text-3xl sm:text-4xl tracking-tight text-studio-ink leading-none">
+            Hocus Focus
+          </h1>
+          <span
+            id="headerModeBadge"
+            class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-200"
+          >
+            Hobbi
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="openModuleCalendarBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-studio-card text-studio-ink border border-studio-border hover:opacity-90 active:scale-[0.98] transition cursor-pointer"
+        >
+          <i data-lucide="calendar-days" class="w-4 h-4 text-amber-600"></i>
+          <span id="moduleCalendarBtnLabel">Naptár</span>
+        </button>
+
+        <button
+          id="spotlightBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 active:scale-[0.98] transition cursor-pointer"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+          <span>What should I work on?</span>
+        </button>
+
+        <button
+          id="openAuthBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-studio-ink text-studio-bg hover:opacity-90 active:scale-[0.98] transition cursor-pointer"
+        >
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Belépés / Regisztráció</span>
+        </button>
+
+        <!-- Profilgomb + lenyíló profilpanel -->
+        <div class="relative">
+          <button
+            id="profileBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="profilePopover"
+            class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-studio-card border border-studio-border hover:border-stone-400 transition cursor-pointer"
+          >
+            <img
+              id="headerAvatarImg"
+              src=""
+              alt="Profilkép"
+              class="w-8 h-8 rounded-full object-cover hidden border border-studio-border"
+            />
+            <span
+              id="headerAvatarFallback"
+              class="w-8 h-8 rounded-full bg-amber-100 text-amber-950 text-xs font-bold flex items-center justify-center border border-amber-200"
+            >
+              HF
+            </span>
+            <span id="headerProfileName" class="text-sm font-medium text-studio-ink max-w-28 truncate">
+              Profil
+            </span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-studio-muted"></i>
+          </button>
+
+          <!-- Kinyíló profilpanel -->
+          <div
+            id="profilePopover"
+            class="hidden absolute right-0 mt-2 w-80 bg-studio-card rounded-2xl shadow-xl border border-studio-border p-4 z-50 space-y-3 max-h-[82vh] overflow-y-auto"
+          >
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-studio-border">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  id="popoverAvatarImg"
+                  src=""
+                  alt="Előnézet"
+                  class="w-11 h-11 rounded-full object-cover hidden border border-studio-border shrink-0"
+                />
+                <div
+                  id="popoverAvatarFallback"
+                  class="w-11 h-11 rounded-full bg-amber-100 text-amber-950 text-sm font-bold flex items-center justify-center border border-amber-200 shrink-0"
+                >
+                  HF
+                </div>
+                <div class="min-w-0">
+                  <div id="popoverDisplayName" class="text-sm font-semibold text-studio-ink truncate">Alkotó</div>
+                  <div id="popoverUserEmail" class="text-[11px] text-studio-muted truncate">Nincs bejelentkezve</div>
+                </div>
+              </div>
+              <button
+                id="signOutBtn"
+                type="button"
+                class="hidden px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-studio-bg border border-studio-border text-studio-ink hover:border-red-400 hover:text-red-600 transition cursor-pointer shrink-0"
+              >
+                Kilépés
+              </button>
+            </div>
+
+            <!-- Egyesített naptár (Hobbi + Tanulás) -->
+            <div class="pb-3 border-b border-studio-border">
+              <button
+                id="openUnifiedCalendarBtn"
+                type="button"
+                class="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 text-amber-950 border border-amber-200 hover:bg-amber-100 text-xs font-semibold transition cursor-pointer"
+              >
+                <span class="inline-flex items-center gap-2">
+                  <i data-lucide="calendar-range" class="w-4 h-4 text-amber-700"></i>
+                  <span>Egyesített naptár (Hobbi + Tanulás)</span>
+                </span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-700"></i>
+              </button>
+            </div>
+
+            <!-- Világos / Sötét téma -->
+            <div class="pb-3 border-b border-studio-border">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+                Megjelenés
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 bg-studio-bg border border-studio-border p-1 rounded-xl">
+                <button
+                  id="themeLightBtn"
+                  type="button"
+                  data-theme-value="light"
+                  class="theme-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer"
+                >
+                  Világos
+                </button>
+                <button
+                  id="themeDarkBtn"
+                  type="button"
+                  data-theme-value="dark"
+                  class="theme-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer"
+                >
+                  Sötét
+                </button>
+              </div>
+            </div>
+
+            <!-- Háttérstílus (világos és sötét témához) -->
+            <div class="pb-3 border-b border-studio-border">
+              <label for="styleSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+                Stílus háttér
+              </label>
+              <select
+                id="styleSelect"
+                class="w-full px-3 py-1.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+              >
+                <option value="none">Alap (minta nélkül)</option>
+                <option value="y2k">Y2K</option>
+                <option value="cybersigilism">Cybersigilism</option>
+                <option value="line-art">Line Art</option>
+                <option value="nightcore">Nightcore</option>
+                <option value="magyar-nepmesek">Magyar népmesék</option>
+              </select>
+            </div>
+
+            <!-- Módváltó: Hobbi / Tanulás -->
+            <div class="pb-3 border-b border-studio-border">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+                Munkaterület váltása
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 bg-studio-bg border border-studio-border p-1 rounded-xl">
+                <button
+                  id="modeHobbyBtn"
+                  type="button"
+                  data-mode="hobby"
+                  class="workspace-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer"
+                >
+                  Hobbi
+                </button>
+                <button
+                  id="modeStudyBtn"
+                  type="button"
+                  data-mode="study"
+                  class="workspace-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer"
+                >
+                  Tanulás
+                </button>
+              </div>
+            </div>
+
+            <form id="profileForm" class="space-y-2.5">
+              <div>
+                <label for="profileNameInput" class="block text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1">
+                  Név
+                </label>
+                <input
+                  id="profileNameInput"
+                  type="text"
+                  placeholder="pl. Lili"
+                  class="w-full px-3 py-1.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                />
+              </div>
+
+              <div>
+                <label for="profileRoleInput" class="block text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1">
+                  Fókusz / Megjegyzés
+                </label>
+                <input
+                  id="profileRoleInput"
+                  type="text"
+                  placeholder="pl. Írás & zene"
+                  class="w-full px-3 py-1.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                />
+              </div>
+
+              <div>
+                <label for="profileAvatarUrlInput" class="block text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1">
+                  Profilkép link (URL)
+                </label>
+                <input
+                  id="profileAvatarUrlInput"
+                  type="url"
+                  placeholder="https://..."
+                  class="w-full px-3 py-1.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                />
+              </div>
+
+              <div>
+                <label for="profileAvatarFileInput" class="block text-[11px] font-semibold uppercase tracking-wider text-studio-muted mb-1">
+                  Vagy kép feltöltése
+                </label>
+                <input
+                  id="profileAvatarFileInput"
+                  type="file"
+                  accept="image/*"
+                  class="block w-full text-xs text-studio-muted file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-studio-bg file:text-studio-ink hover:opacity-90 cursor-pointer"
+                />
+              </div>
+
+              <div class="pt-1 flex items-center justify-end gap-2">
+                <button
+                  id="profileCancelBtn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl text-xs font-medium text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+                >
+                  Bezár
+                </button>
+                <button
+                  type="submit"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-studio-ink text-studio-bg hover:opacity-90 cursor-pointer"
+                >
+                  Mentés
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-32">
+
+    <!-- Category Filter & Search Bar -->
+    <section aria-label="Filter and Search Projects" class="mb-6 space-y-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 border-b border-studio-border">
+        <!-- Category Pills -->
+        <div id="categoryFilterBar" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0"></div>
+
+        <!-- Search Input -->
+        <div class="relative min-w-0 md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-studio-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search projects, notes, or actions..."
+            aria-label="Search projects"
+            class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-studio-card border border-studio-border text-sm text-studio-ink placeholder:text-studio-muted focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+          />
+        </div>
+      </div>
+
+      <!-- Summary & Toast Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-studio-muted">
+        <span id="projectSummaryCount">Showing 0 projects</span>
+        <div
+          id="toastMessageBox"
+          class="hidden items-center gap-1.5 bg-amber-100/90 text-amber-950 px-3 py-1 rounded-full font-medium"
+        >
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-amber-700"></i>
+          <span id="toastMessageText"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Cards Grid -->
+    <section
+      id="projectsGrid"
+      aria-label="Projects"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+    ></section>
+
+    <!-- Empty State -->
+    <div
+      id="emptyState"
+      class="hidden text-center py-16 px-4 bg-studio-card rounded-2xl border border-dashed border-studio-border mt-4"
+    >
+      <div class="w-12 h-12 rounded-full bg-studio-bg text-studio-muted flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="folder-search" class="w-6 h-6"></i>
+      </div>
+      <h2 id="emptyStateTitle" class="text-base font-semibold text-studio-ink">No matching projects</h2>
+      <p id="emptyStateDesc" class="text-sm text-studio-muted mt-1 max-w-md mx-auto">
+        Try switching status tabs in the bottom dock, clearing your search, or adding a new project with the + button.
+      </p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-4 px-4 py-2 rounded-xl text-sm font-medium bg-studio-bg hover:opacity-90 text-studio-ink border border-studio-border transition cursor-pointer"
+      >
+        Show All Projects
+      </button>
+    </div>
+
+    <!-- Subtle Storage Utilities -->
+    <div class="mt-12 pt-5 border-t border-studio-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-studio-muted">
+      <p id="storageStatusFooter">
+        Fiókonként mentve a <code class="bg-studio-card border border-studio-border px-1.5 py-0.5 rounded text-studio-ink">Supabase</code> adatbázisban.
+      </p>
+      <div class="flex items-center gap-4">
+        <button id="seedSampleBtn" type="button" class="hover:text-studio-ink underline underline-offset-2 cursor-pointer">
+          Mintaprojektek betöltése
+        </button>
+        <button id="clearStorageBtn" type="button" class="hover:text-red-600 underline underline-offset-2 cursor-pointer">
+          Összes projekt törlése
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== PERSISTENT BOTTOM STATUS DOCK ==================== -->
+  <nav
+    aria-label="Project Status Navigation"
+    class="fixed bottom-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none"
+  >
+    <div class="max-w-xl mx-auto pointer-events-auto bg-studio-card/95 backdrop-blur-md border border-studio-border shadow-lg shadow-stone-900/10 rounded-2xl px-2 py-1.5 grid grid-cols-5 items-center gap-1">
+      <!-- 1. All -->
+      <button
+        type="button"
+        data-dock-status="All"
+        class="dock-status-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition cursor-pointer"
+      >
+        <div class="flex items-center gap-1">
+          <span>All</span>
+          <span id="dock-count-All" class="dock-badge text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </div>
+      </button>
+
+      <!-- 2. Idea / Feladat -->
+      <button
+        type="button"
+        data-dock-status="Idea"
+        class="dock-status-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition cursor-pointer"
+      >
+        <div class="flex items-center gap-1">
+          <span id="dock-label-Idea">Idea</span>
+          <span id="dock-count-Idea" class="dock-badge text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </div>
+      </button>
+
+      <!-- 3. Center Plus Sign (+) Button -->
+      <div class="flex items-center justify-center">
+        <button
+          id="openNewProjectBtn"
+          type="button"
+          aria-label="Add new project"
+          title="Add new project"
+          class="w-12 h-12 -my-3 rounded-2xl bg-studio-ink hover:opacity-90 text-amber-400 shadow-md shadow-stone-900/20 flex items-center justify-center active:scale-95 transition cursor-pointer ring-4 ring-studio-bg"
+        >
+          <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
+        </button>
+      </div>
+
+      <!-- 4. In Progress -->
+      <button
+        type="button"
+        data-dock-status="In Progress"
+        class="dock-status-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition cursor-pointer"
+      >
+        <div class="flex items-center gap-1">
+          <span class="truncate">In Progress</span>
+          <span id="dock-count-In Progress" class="dock-badge text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </div>
+      </button>
+
+      <!-- 5. Done -->
+      <button
+        type="button"
+        data-dock-status="Done"
+        class="dock-status-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-medium transition cursor-pointer"
+      >
+        <div class="flex items-center gap-1">
+          <span>Done</span>
+          <span id="dock-count-Done" class="dock-badge text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: AUTH (LOGIN / REGISTER) ==================== -->
+  <div
+    id="authModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 backdrop-blur-sm p-4"
+  >
+    <div class="bg-studio-card w-full max-w-md rounded-2xl shadow-xl border border-studio-border overflow-hidden">
+      <div class="px-6 py-4 border-b border-studio-border flex items-center justify-between">
+        <div>
+          <h2 id="authModalTitle" class="font-serif text-2xl text-studio-ink leading-tight">Bejelentkezés</h2>
+          <p class="text-xs text-studio-muted mt-0.5">A projektjeid és naptárad a fiókodhoz mentődnek.</p>
+        </div>
+        <button
+          id="closeAuthModalBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-studio-bg border border-studio-border p-1 rounded-xl">
+          <button
+            id="authTabLogin"
+            type="button"
+            class="py-1.5 px-3 rounded-lg text-xs font-semibold bg-studio-ink text-studio-bg transition cursor-pointer"
+          >
+            Bejelentkezés
+          </button>
+          <button
+            id="authTabSignup"
+            type="button"
+            class="py-1.5 px-3 rounded-lg text-xs font-semibold text-studio-muted hover:text-studio-ink transition cursor-pointer"
+          >
+            Regisztráció
+          </button>
+        </div>
+
+        <form id="authForm" class="space-y-3.5">
+          <div id="authNameGroup" class="hidden">
+            <label for="authDisplayNameInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">
+              Név
+            </label>
+            <input
+              id="authDisplayNameInput"
+              type="text"
+              placeholder="pl. Lili"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            />
+          </div>
+
+          <div>
+            <label for="authEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">
+              E-mail cím *
+            </label>
+            <input
+              id="authEmailInput"
+              type="email"
+              required
+              placeholder="nev@pelda.hu"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            />
+          </div>
+
+          <div>
+            <label for="authPasswordInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1">
+              Jelszó *
+            </label>
+            <input
+              id="authPasswordInput"
+              type="password"
+              required
+              minlength="6"
+              placeholder="Legalább 6 karakter"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            />
+          </div>
+
+          <p id="authFeedbackText" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 hidden"></p>
+
+          <button
+            id="authSubmitBtn"
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold bg-studio-ink text-studio-bg hover:opacity-90 transition cursor-pointer"
+          >
+            Belépés
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEW / EDIT PROJECT ==================== -->
+  <div
+    id="newProjectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-sm p-4"
+  >
+    <div class="bg-studio-card w-full max-w-lg rounded-2xl shadow-xl border border-studio-border overflow-hidden">
+      <div class="px-6 py-4 border-b border-studio-border flex items-center justify-between">
+        <h2 id="newProjectModalTitle" class="font-serif text-2xl text-studio-ink">Create New Project</h2>
+        <button
+          id="closeNewProjectBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="newProjectForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div>
+          <label for="newTitleInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+            Projekt neve *
+          </label>
+          <input
+            id="newTitleInput"
+            type="text"
+            required
+            placeholder="pl. Rövid novellagyűjtemény, Otthoni szkript..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="newCategorySelect" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+              Kategória
+            </label>
+            <select
+              id="newCategorySelect"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            ></select>
+          </div>
+
+          <div>
+            <label for="newStatusSelect" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+              Status
+            </label>
+            <select
+              id="newStatusSelect"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            >
+              <option value="Idea" selected>Idea</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Naptári dátum + Naptárszín választó -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label for="newCalendarDateInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+              Naptári dátum
+            </label>
+            <input
+              id="newCalendarDateInput"
+              type="date"
+              class="w-full px-3.5 py-2 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            />
+          </div>
+
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+              Naptárszín
+            </span>
+            <div id="newCalendarColorSwatches" class="flex flex-wrap items-center gap-2 py-1">
+              <button type="button" data-color="#F59E0B" title="Borostyán" class="cal-color-btn w-6 h-6 rounded-full bg-[#F59E0B] ring-2 ring-offset-2 ring-studio-ink cursor-pointer transition"></button>
+              <button type="button" data-color="#EF4444" title="Piros" class="cal-color-btn w-6 h-6 rounded-full bg-[#EF4444] hover:scale-110 cursor-pointer transition"></button>
+              <button type="button" data-color="#EC4899" title="Magenta" class="cal-color-btn w-6 h-6 rounded-full bg-[#EC4899] hover:scale-110 cursor-pointer transition"></button>
+              <button type="button" data-color="#8B5CF6" title="Lila" class="cal-color-btn w-6 h-6 rounded-full bg-[#8B5CF6] hover:scale-110 cursor-pointer transition"></button>
+              <button type="button" data-color="#0EA5E9" title="Kék" class="cal-color-btn w-6 h-6 rounded-full bg-[#0EA5E9] hover:scale-110 cursor-pointer transition"></button>
+              <button type="button" data-color="#10B981" title="Zöld" class="cal-color-btn w-6 h-6 rounded-full bg-[#10B981] hover:scale-110 cursor-pointer transition"></button>
+              <input
+                id="newCalendarColorCustom"
+                type="color"
+                value="#F59E0B"
+                aria-label="Egyéni naptárszín"
+                class="w-7 h-7 rounded-lg border border-studio-border bg-transparent cursor-pointer"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Kellékek, Ajándék, Vásárlás -->
+        <div class="space-y-3 pt-1">
+          <div>
+            <label for="newSuppliesInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+              Kellékek
+            </label>
+            <input
+              id="newSuppliesInput"
+              type="text"
+              placeholder="pl. akvarell papír, ecset, forrasztópáka..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label class="inline-flex items-center gap-2.5 text-sm text-studio-ink cursor-pointer select-none">
+              <input
+                id="newIsGiftInput"
+                type="checkbox"
+                class="w-4 h-4 rounded border-studio-border text-amber-600 focus:ring-amber-500/40"
+              />
+              <span>Ajándék lesz-e</span>
+            </label>
+
+            <label class="inline-flex items-center gap-2.5 text-sm text-studio-ink cursor-pointer select-none">
+              <input
+                id="newNeedsPurchaseInput"
+                type="checkbox"
+                class="w-4 h-4 rounded border-studio-border text-amber-600 focus:ring-amber-500/40"
+              />
+              <span>Vásárolni kell-e</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Shown when Status is "Idea" -->
+        <div id="newIdeaNotesGroup" class="hidden">
+          <label for="newIdeaNotesInput" class="block text-xs font-semibold uppercase tracking-wider text-amber-900 mb-1.5">
+            Idea Notes & Concept Scratchpad
+          </label>
+          <textarea
+            id="newIdeaNotesInput"
+            rows="3"
+            placeholder="Jot down your rough concept, inspiration, or sparks..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/50 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+          ></textarea>
+        </div>
+
+        <!-- Shown when Status is "In Progress" or "Done" -->
+        <div id="newActiveFieldsGroup" class="space-y-4">
+          <div>
+            <label for="newNextActionInput" class="block text-xs font-semibold uppercase tracking-wider text-amber-900 mb-1.5">
+              Next 15-Minute Action
+            </label>
+            <input
+              id="newNextActionInput"
+              type="text"
+              placeholder="What is the smallest concrete next step?"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-amber-50/50 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+            />
+          </div>
+        </div>
+
+        <!-- Progress Slider -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="newProgressInput" class="text-xs font-semibold uppercase tracking-wider text-studio-muted">
+              Starting Progress
+            </label>
+            <span id="newProgressValue" class="text-xs font-bold text-studio-ink">0%</span>
+          </div>
+          <input
+            id="newProgressInput"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            class="w-full cursor-pointer"
+          />
+          <p id="newIdeaProgressHint" class="hidden text-[11px] text-amber-800 mt-1">
+            Moving progress above 1% will automatically set status to <span class="font-semibold">In Progress</span>.
+          </p>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-studio-border">
+          <button
+            id="cancelNewProjectBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-medium text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            id="submitNewProjectBtn"
+            type="submit"
+            class="px-5 py-2.5 rounded-xl text-sm font-medium bg-studio-ink text-studio-bg hover:opacity-90 shadow-xs cursor-pointer"
+          >
+            Add Project
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CALENDAR (MODULE & UNIFIED) ==================== -->
+  <div
+    id="calendarModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-sm p-4"
+  >
+    <div class="bg-studio-card w-full max-w-2xl rounded-2xl shadow-xl border border-studio-border overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-6 py-4 border-b border-studio-border flex items-center justify-between gap-3">
+        <div>
+          <span id="calendarScopeBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-950 border-amber-200 mb-1">
+            Naptár
+          </span>
+          <h2 id="calendarModalTitle" class="font-serif text-2xl text-studio-ink leading-snug">Projekt naptár</h2>
+        </div>
+        <button
+          id="closeCalendarModalBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Month Navigation -->
+        <div class="flex items-center justify-between">
+          <button
+            id="calPrevMonthBtn"
+            type="button"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-studio-bg border border-studio-border text-studio-ink hover:opacity-90 cursor-pointer"
+          >
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Előző</span>
+          </button>
+
+          <h3 id="calMonthLabel" class="font-semibold text-base text-studio-ink"></h3>
+
+          <button
+            id="calNextMonthBtn"
+            type="button"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-studio-bg border border-studio-border text-studio-ink hover:opacity-90 cursor-pointer"
+          >
+            <span>Következő</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-studio-muted">
+          <div>H</div>
+          <div>K</div>
+          <div>Sze</div>
+          <div>Cs</div>
+          <div>P</div>
+          <div>Szo</div>
+          <div>V</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+        <!-- Selected Day Items -->
+        <div class="pt-4 border-t border-studio-border space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 id="calSelectedDayTitle" class="text-xs font-bold uppercase tracking-wider text-studio-muted">
+              Kiválasztott nap elemei
+            </h4>
+            <span id="calSelectedDayCount" class="text-xs text-studio-muted">0 elem</span>
+          </div>
+          <div id="calSelectedDayItems" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-studio-bg border-t border-studio-border flex justify-end">
+        <button
+          id="doneCalendarModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-studio-card border border-studio-border text-studio-ink hover:opacity-90 cursor-pointer"
+        >
+          Bezárás
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HOBBY DONE PHOTO PROMPT ==================== -->
+  <div
+    id="donePhotoModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-sm p-4"
+  >
+    <div class="bg-studio-card w-full max-w-md rounded-2xl shadow-xl border border-studio-border overflow-hidden">
+      <div class="px-6 py-4 border-b border-studio-border flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-2xl text-studio-ink leading-tight">Elkészült projekt képe</h2>
+          <p id="donePhotoProjectTitle" class="text-xs text-studio-muted mt-0.5 truncate"></p>
+        </div>
+        <button
+          id="closeDonePhotoModalBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="donePhotoForm" class="p-6 space-y-4">
+        <div>
+          <label for="donePhotoFileInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted mb-1.5">
+            Kép kiválasztása
+          </label>
+          <input
+            id="donePhotoFileInput"
+            type="file"
+            accept="image/*"
+            class="block w-full text-xs text-studio-muted file:mr-2.5 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-950 hover:file:bg-amber-200 cursor-pointer"
+          />
+        </div>
+
+        <div id="donePhotoPreviewBox" class="hidden rounded-xl overflow-hidden border border-studio-border bg-studio-bg">
+          <img id="donePhotoPreviewImg" src="" alt="Előnézet" class="w-full max-h-56 object-cover" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-studio-border">
+          <button
+            id="skipDonePhotoBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-medium text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+          >
+            Kihagyás
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-studio-ink text-studio-bg hover:opacity-90 cursor-pointer"
+          >
+            Kép mentése
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SESSION LOG ==================== -->
+  <div
+    id="sessionLogModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-sm p-4"
+  >
+    <div class="bg-studio-card w-full max-w-lg rounded-2xl shadow-xl border border-studio-border overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-6 py-4 border-b border-studio-border flex items-start justify-between gap-3">
+        <div>
+          <span id="logModalBadge" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mb-1"></span>
+          <h2 id="logModalTitle" class="font-serif text-2xl text-studio-ink leading-snug"></h2>
+        </div>
+        <button
+          id="closeSessionLogBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-studio-muted hover:text-studio-ink hover:bg-studio-bg cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <form id="sessionNoteForm" class="space-y-2">
+          <label for="sessionNoteInput" class="block text-xs font-semibold uppercase tracking-wider text-studio-muted">
+            Add Timestamped Session Note
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="sessionNoteInput"
+              type="text"
+              required
+              placeholder="e.g., Wrote 250 words on scene two..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-studio-border bg-studio-bg text-studio-ink text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-xl text-sm font-medium bg-studio-ink text-studio-bg hover:opacity-90 shrink-0 cursor-pointer"
+            >
+              Save Log
+            </button>
+          </div>
+        </form>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">
+            Session History
+          </h3>
+          <div id="sessionLogList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-studio-bg border-t border-studio-border flex justify-end">
+        <button
+          id="doneSessionLogBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-studio-card border border-studio-border text-studio-ink hover:opacity-90 cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANDOM PROJECT SPOTLIGHT ==================== -->
+  <div
+    id="spotlightModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/45 backdrop-blur-sm p-4"
+  >
+    <div class="bg-studio-card w-full max-w-md rounded-2xl shadow-xl border border-amber-200 overflow-hidden">
+      <div class="px-6 py-4 bg-amber-50/80 border-b border-amber-200/80 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-amber-950 font-semibold text-sm">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+          <span>15-Minute Spotlight Pick</span>
+        </div>
+        <button
+          id="closeSpotlightModalBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-amber-100/70 cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <span id="spotlightCategory" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mb-1.5"></span>
+          <h2 id="spotlightProjectTitle" class="font-serif text-3xl text-studio-ink leading-tight"></h2>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-900 mb-1">
+            Your Next 15-Minute Action
+          </div>
+          <p id="spotlightNextAction" class="text-sm font-medium text-stone-800"></p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button
+            id="pickAnotherSpotlightBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-studio-bg hover:opacity-90 text-studio-ink border border-studio-border cursor-pointer"
+          >
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>Pick Another</span>
+          </button>
+
+          <button
+            id="jumpToSpotlightBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-studio-ink hover:opacity-90 text-studio-bg cursor-pointer"
+          >
+            Jump to Card
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+  <script>
+    // ==================== SUPABASE CONFIGURATION ====================
+    const SUPABASE_URL = 'https://dpsupdtuasrkopfjugbj.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_bA8RrOpsAQtK5P9ibYMHkQ_UWBcuXmA';
+    const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+    const sb = isSupabaseConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const MODE_STORAGE_KEY = 'hocus_focus_v3_workspace_mode';
+    const THEME_STORAGE_KEY = 'hocus_focus_v3_theme';
+    const STYLE_STORAGE_KEY = 'hocus_focus_v3_style';
+    const STATUSES = ['All', 'Idea', 'In Progress', 'Done'];
+    const VALID_STYLES = ['none', 'y2k', 'cybersigilism', 'line-art', 'nightcore', 'magyar-nepmesek'];
+
+    const WORKSPACE_CONFIGS = {
+      hobby: {
+        label: 'Hobbi',
+        categories: ['All', 'Writing', 'Music', 'Code', 'Design', 'Life'],
+        categoryStyles: {
+          Writing: 'bg-amber-100 text-amber-950 border-amber-200',
+          Music: 'bg-purple-100 text-purple-950 border-purple-200',
+          Code: 'bg-sky-100 text-sky-950 border-sky-200',
+          Design: 'bg-rose-100 text-rose-950 border-rose-200',
+          Life: 'bg-emerald-100 text-emerald-950 border-emerald-200',
+        },
+        seedProjects: [
+          {
+            id: 'seed-writing-1',
+            title: 'Winter Essay: Slow Creative Habits',
+            category: 'Writing',
+            status: 'In Progress',
+            progress: 55,
+            calendarDate: '2026-11-26',
+            calendarColor: '#F59E0B',
+            ideaNotes: 'Compare daily 15-minute creative sprints against waiting for free weekends.',
+            nextAction: 'Draft 150 words on why small daily sessions beat weekend marathons',
+            supplies: 'Jegyzetfüzet, töltőtoll',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 24, 2026 • 8:15 PM', note: 'Outlined three core sections and cut a clunky opening paragraph.' },
+            ],
+          },
+          {
+            id: 'seed-music-1',
+            title: 'Warm Rhodes & Tape Loop Sketch',
+            category: 'Music',
+            status: 'In Progress',
+            progress: 35,
+            calendarDate: '2026-11-28',
+            calendarColor: '#8B5CF6',
+            ideaNotes: 'Lo-fi tape saturation at 84 BPM with vinyl crackle and soft Rhodes chords.',
+            nextAction: 'Layer a soft shaker pattern over the 8-bar chord progression',
+            supplies: 'MIDI billentyűzet, fejhallgató, DAW',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 22, 2026 • 6:40 PM', note: 'Recorded clean electric piano chords at 84 BPM.' },
+            ],
+          },
+          {
+            id: 'seed-code-1',
+            title: 'CLI Reading & Book Notes Helper',
+            category: 'Code',
+            status: 'Idea',
+            progress: 0,
+            calendarDate: '2026-12-02',
+            calendarColor: '#0EA5E9',
+            ideaNotes: 'A tiny Python script that turns markdown highlights into searchable quote cards by book title and tag. Maybe export to HTML later.',
+            nextAction: 'Sketch the command flags and JSON note structure',
+            supplies: 'Python 3, kódszerkesztő',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 18, 2026 • 11:05 AM', note: 'Captured raw idea for organizing chapter takeaways.' },
+            ],
+          },
+          {
+            id: 'seed-design-1',
+            title: 'Analog Field Notebook Cover Series',
+            category: 'Design',
+            status: 'Idea',
+            progress: 0,
+            calendarDate: '2026-12-05',
+            calendarColor: '#EC4899',
+            ideaNotes: 'Minimalist Swiss-grid typography printed on textured cream cardstock with burnt orange spine tape.',
+            nextAction: 'Collect 5 typographic layout references',
+            supplies: 'Krém karton, narancs szalag, vágókés',
+            isGift: true,
+            needsPurchase: true,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 20, 2026 • 4:20 PM', note: 'Jotted down paper stock and color palette thoughts.' },
+            ],
+          },
+          {
+            id: 'seed-life-1',
+            title: 'Sunday Morning Reset Routine',
+            category: 'Life',
+            status: 'Done',
+            progress: 100,
+            calendarDate: '2026-11-22',
+            calendarColor: '#10B981',
+            ideaNotes: 'A calm 45-minute Sunday checklist before opening messages.',
+            nextAction: 'Keep brewing coffee before checking messages on Sundays',
+            supplies: 'Kávébab, kotyogó',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 22, 2026 • 9:30 AM', note: 'Tested the new 45-minute weekly planning & tidy routine.' },
+            ],
+          },
+        ],
+      },
+      study: {
+        label: 'Tanulás',
+        categories: ['All', 'Beadandó', 'ZH / Vizsga', 'Labor / Gyak', 'Szeminárium', 'Szakdolgozat'],
+        categoryStyles: {
+          'Beadandó': 'bg-amber-100 text-amber-950 border-amber-200',
+          'ZH / Vizsga': 'bg-rose-100 text-rose-950 border-rose-200',
+          'Labor / Gyak': 'bg-sky-100 text-sky-950 border-sky-200',
+          'Szeminárium': 'bg-purple-100 text-purple-950 border-purple-200',
+          'Szakdolgozat': 'bg-emerald-100 text-emerald-950 border-emerald-200',
+        },
+        seedProjects: [
+          {
+            id: 'study-beadando-1',
+            title: 'Adatbázisok — Relációs séma és SQL beadandó',
+            category: 'Beadandó',
+            status: 'In Progress',
+            progress: 60,
+            calendarDate: '2026-11-27',
+            calendarColor: '#F59E0B',
+            ideaNotes: '3NF normalizálás, ER-diagram és 6 összetett lekérdezés mintadatokkal.',
+            nextAction: 'Írj meg 2 összetett JOIN-os lekérdezést és teszteld mintaadatokon',
+            supplies: 'ER-diagram vázlat, SQL kliens, tárgyi útmutató',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 24, 2026 • 5:10 PM', note: 'Elkészült a táblák 3NF bontása és az idegen kulcsok listája.' },
+            ],
+          },
+          {
+            id: 'study-zh-1',
+            title: 'Valószínűségszámítás — II. ZH felkészülés',
+            category: 'ZH / Vizsga',
+            status: 'In Progress',
+            progress: 40,
+            calendarDate: '2026-11-30',
+            calendarColor: '#EF4444',
+            ideaNotes: 'Nevezetes eloszlások, centrális határeloszlás-tétel és mintafeladatsorok.',
+            nextAction: 'Oldj meg 3 feladatot a múlt évi mintafeladatsorból időzítővel',
+            supplies: 'Példatár, képletgyűjtemény, számológép',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 23, 2026 • 2:30 PM', note: 'Átnéztem a normális és exponenciális eloszlás összefüggéseit.' },
+            ],
+          },
+          {
+            id: 'study-labor-1',
+            title: 'Mikrokontroller labor — PWM és szenzormérés',
+            category: 'Labor / Gyak',
+            status: 'Idea',
+            progress: 0,
+            calendarDate: '2026-12-03',
+            calendarColor: '#0EA5E9',
+            ideaNotes: 'Mérési jegyzőkönyv és kalibrációs görbe készítése a labor után.',
+            nextAction: 'Olvasd át a laboros mérési segédletet és készíts táblázatsablont',
+            supplies: 'Fejlesztőpanel, jumper kábelek, jegyzőkönyv-sablon',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 19, 2026 • 4:00 PM', note: 'Felvéve a laborfeladat és a jegyzőkönyv vázlata.' },
+            ],
+          },
+          {
+            id: 'study-szakdoga-1',
+            title: 'Szakdolgozat — Irodalomkutatás és vázlat',
+            category: 'Szakdolgozat',
+            status: 'Idea',
+            progress: 0,
+            calendarDate: '2026-12-07',
+            calendarColor: '#10B981',
+            ideaNotes: 'Kulcsszavak összegyűjtése, 12 szakirodalmi forrás kiválogatása és fejezetvázlat.',
+            nextAction: 'Gyűjts ki 4 releváns tanulmányt és írj 3 mondatos kivonatot hozzájuk',
+            supplies: 'BibTeX / jegyzetkezelő, egyetemi adatbázis-hozzáférés',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 21, 2026 • 10:15 AM', note: 'Konzultációs kérdések összeírva a témavezetőnek.' },
+            ],
+          },
+          {
+            id: 'study-szeminarium-1',
+            title: 'Kutatásmódszertan — Első szemináriumi prezentáció',
+            category: 'Szeminárium',
+            status: 'Done',
+            progress: 100,
+            calendarDate: '2026-11-20',
+            calendarColor: '#8B5CF6',
+            ideaNotes: '8 diás összefoglaló a mintavételi módszerekről.',
+            nextAction: 'Töltsd fel a végleges PDF-et a tárgyi portálra',
+            supplies: 'Dia-vázlat, forráslista',
+            isGift: false,
+            needsPurchase: false,
+            donePhoto: '',
+            logs: [
+              { timestamp: 'Nov 20, 2026 • 1:45 PM', note: 'Megtartva és leadva a szemináriumi prezentáció.' },
+            ],
+          },
+        ],
+      },
+    };
+
+    // Application state
+    let currentUser = null;
+    let workspaceMode = 'hobby';
+    let themeMode = 'light';
+    let backgroundStyle = 'none';
+    let projects = [];
+    let unifiedCalendarCache = [];
+    let selectedCategory = 'All';
+    let selectedStatus = 'All';
+    let searchQuery = '';
+    let activeLogProjectId = null;
+    let editingProjectId = null;
+    let currentSpotlightId = null;
+    let pendingDeleteId = null;
+    let pendingClearAll = false;
+    let toastTimer = null;
+
+    // Auth modal state
+    const authModal = document.getElementById('authModal');
+    const authForm = document.getElementById('authForm');
+    const authTabLogin = document.getElementById('authTabLogin');
+    const authTabSignup = document.getElementById('authTabSignup');
+    const authNameGroup = document.getElementById('authNameGroup');
+    const authModalTitle = document.getElementById('authModalTitle');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authFeedbackText = document.getElementById('authFeedbackText');
+    let authMode = 'login'; // 'login' | 'signup'
+
+    // Calendar state
+    const calendarModal = document.getElementById('calendarModal');
+    let calendarScope = 'module'; // 'module' | 'unified'
+    let calYear = 2026;
+    let calMonth = 10; // 0-indexed (10 = November)
+    let calSelectedDate = '2026-11-25';
+
+    // New / edit project calendar color state
+    let selectedNewCalendarColor = '#F59E0B';
+
+    // Done photo prompt state (hobby mode)
+    const donePhotoModal = document.getElementById('donePhotoModal');
+    const donePhotoForm = document.getElementById('donePhotoForm');
+    const donePhotoFileInput = document.getElementById('donePhotoFileInput');
+    const donePhotoPreviewBox = document.getElementById('donePhotoPreviewBox');
+    const donePhotoPreviewImg = document.getElementById('donePhotoPreviewImg');
+    let pendingDonePhotoProjectId = null;
+    let pendingDonePhotoDataUrl = '';
+
+    let profile = {
+      name: 'Alkotó',
+      role: '',
+      avatar: '',
+    };
+
+    function mapRowToProject(row) {
+      return {
+        id: row.id,
+        title: row.title,
+        category: row.category,
+        status: ['Idea', 'In Progress', 'Done'].includes(row.status) ? row.status : 'Idea',
+        progress: Number(row.progress) || 0,
+        calendarDate: row.calendar_date || '',
+        calendarColor: row.calendar_color || '#F59E0B',
+        ideaNotes: row.idea_notes || '',
+        nextAction: row.next_action || 'Define the first 15-minute step',
+        supplies: row.supplies || '',
+        isGift: Boolean(row.is_gift),
+        needsPurchase: Boolean(row.needs_purchase),
+        donePhoto: row.done_photo || '',
+        logs: Array.isArray(row.logs) ? row.logs : [],
+        _moduleMode: row.workspace_mode || workspaceMode,
+        _moduleLabel: (WORKSPACE_CONFIGS[row.workspace_mode] || getActiveConfig()).label,
+      };
+    }
+
+    function applyThemeAndStyle() {
+      document.body.dataset.theme = themeMode;
+      document.body.dataset.style = backgroundStyle;
+
+      const styleSelect = document.getElementById('styleSelect');
+      if (styleSelect) {
+        styleSelect.value = backgroundStyle;
+      }
+
+      document.querySelectorAll('.theme-mode-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.themeValue === themeMode;
+        btn.className = isCurrent
+          ? 'theme-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-studio-ink text-studio-bg shadow-2xs transition cursor-pointer'
+          : 'theme-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold text-studio-muted hover:text-studio-ink transition cursor-pointer';
+      });
+    }
+
+    async function setThemeMode(nextTheme) {
+      if (!['light', 'dark'].includes(nextTheme)) return;
+      themeMode = nextTheme;
+      localStorage.setItem(THEME_STORAGE_KEY, themeMode);
+      applyThemeAndStyle();
+      await saveProfileToSupabase();
+      notify(themeMode === 'dark' ? 'Sötét téma aktív' : 'Világos téma aktív');
+    }
+
+    async function setBackgroundStyle(nextStyle) {
+      if (!VALID_STYLES.includes(nextStyle)) return;
+      backgroundStyle = nextStyle;
+      localStorage.setItem(STYLE_STORAGE_KEY, backgroundStyle);
+      applyThemeAndStyle();
+      await saveProfileToSupabase();
+      const label = document.querySelector(`#styleSelect option[value="${nextStyle}"]`)?.textContent || nextStyle;
+      notify(`Stílus háttér: ${label}`);
+    }
+
+    function getActiveConfig() {
+      return WORKSPACE_CONFIGS[workspaceMode] || WORKSPACE_CONFIGS.hobby;
+    }
+
+    function getStatusLabel(status) {
+      if (status === 'Idea' && workspaceMode === 'study') {
+        return 'Feladat';
+      }
+      return status;
+    }
+
+    function syncNewProjectCategoryOptions() {
+      const cfg = getActiveConfig();
+      const select = document.getElementById('newCategorySelect');
+      const realCategories = cfg.categories.filter((c) => c !== 'All');
+      select.innerHTML = realCategories
+        .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+        .join('');
+    }
+
+    function setNewCalendarColor(hex) {
+      selectedNewCalendarColor = hex || '#F59E0B';
+      const customInput = document.getElementById('newCalendarColorCustom');
+      if (customInput) customInput.value = selectedNewCalendarColor;
+
+      document.querySelectorAll('.cal-color-btn').forEach((btn) => {
+        const matches = btn.dataset.color?.toLowerCase() === selectedNewCalendarColor.toLowerCase();
+        btn.className = matches
+          ? 'cal-color-btn w-6 h-6 rounded-full ring-2 ring-offset-2 ring-studio-ink cursor-pointer transition'
+          : 'cal-color-btn w-6 h-6 rounded-full hover:scale-110 cursor-pointer transition';
+        btn.style.backgroundColor = btn.dataset.color;
+      });
+    }
+
+    function updateWorkspaceChrome() {
+      const cfg = getActiveConfig();
+      const badge = document.getElementById('headerModeBadge');
+      const dockIdeaLabel = document.getElementById('dock-label-Idea');
+      const newStatusIdeaOpt = document.querySelector('#newStatusSelect option[value="Idea"]');
+      const calBtnLabel = document.getElementById('moduleCalendarBtnLabel');
+
+      if (badge) badge.textContent = cfg.label;
+      if (calBtnLabel) calBtnLabel.textContent = `${cfg.label} naptár`;
+      if (dockIdeaLabel) {
+        dockIdeaLabel.textContent = getStatusLabel('Idea');
+      }
+      if (newStatusIdeaOpt) {
+        newStatusIdeaOpt.textContent = getStatusLabel('Idea');
+      }
+
+      document.querySelectorAll('.workspace-mode-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.mode === workspaceMode;
+        btn.className = isCurrent
+          ? 'workspace-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-studio-ink text-studio-bg shadow-2xs transition cursor-pointer'
+          : 'workspace-mode-btn py-1.5 px-2.5 rounded-lg text-xs font-semibold text-studio-muted hover:text-studio-ink transition cursor-pointer';
+      });
+
+      syncNewProjectCategoryOptions();
+    }
+
+    function updateAuthUI() {
+      const openAuthBtn = document.getElementById('openAuthBtn');
+      const signOutBtn = document.getElementById('signOutBtn');
+      const emailEl = document.getElementById('popoverUserEmail');
+
+      if (currentUser) {
+        openAuthBtn.classList.add('hidden');
+        signOutBtn.classList.remove('hidden');
+        emailEl.textContent = currentUser.email || 'Bejelentkezve';
+      } else {
+        openAuthBtn.classList.remove('hidden');
+        signOutBtn.classList.add('hidden');
+        emailEl.textContent = isSupabaseConfigured
+          ? 'Nincs bejelentkezve'
+          : 'Add meg a Supabase kulcsokat';
+      }
+    }
+
+    // ==================== SUPABASE DATA OPERATIONS ====================
+    async function loadProjectsFromSupabase() {
+      if (!sb || !currentUser) {
+        projects = [];
+        renderFilterBars();
+        renderProjects();
+        return;
+      }
+
+      const { data, error } = await sb
+        .from('projects')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .eq('workspace_mode', workspaceMode)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        notify(`Betöltési hiba: ${error.message}`);
+        return;
+      }
+
+      projects = (data || []).map(mapRowToProject);
+      renderFilterBars();
+      renderProjects();
+    }
+
+    async function loadUnifiedProjectsFromSupabase() {
+      if (!sb || !currentUser) {
+        unifiedCalendarCache = [];
+        return;
+      }
+
+      const { data, error } = await sb
+        .from('projects')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .in('workspace_mode', ['hobby', 'study']);
+
+      if (error) {
+        notify(`Naptár betöltési hiba: ${error.message}`);
+        return;
+      }
+
+      unifiedCalendarCache = (data || []).map(mapRowToProject);
+    }
+
+    async function upsertProjectToSupabase(proj) {
+      if (!sb) {
+        notify('Előbb add meg a SUPABASE_URL és SUPABASE_ANON_KEY értékeket a kódban.');
+        return;
+      }
+      if (!currentUser) {
+        openAuthModal('login');
+        notify('A mentéshez jelentkezz be vagy regisztrálj!');
+        return;
+      }
+
+      const payload = {
+        id: proj.id,
+        user_id: currentUser.id,
+        workspace_mode: proj._moduleMode || workspaceMode,
+        title: proj.title,
+        category: proj.category,
+        status: proj.status,
+        progress: Number(proj.progress) || 0,
+        calendar_date: proj.calendarDate || '',
+        calendar_color: proj.calendarColor || '#F59E0B',
+        idea_notes: proj.ideaNotes || '',
+        next_action: proj.nextAction || '',
+        supplies: proj.supplies || '',
+        is_gift: Boolean(proj.isGift),
+        needs_purchase: Boolean(proj.needsPurchase),
+        done_photo: proj.donePhoto || '',
+        logs: Array.isArray(proj.logs) ? proj.logs : [],
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error } = await sb.from('projects').upsert(payload);
+      if (error) {
+        notify(`Mentési hiba: ${error.message}`);
+      }
+    }
+
+    async function deleteProjectFromSupabase(projectId) {
+      if (!sb || !currentUser) return;
+      const { error } = await sb
+        .from('projects')
+        .delete()
+        .eq('id', projectId)
+        .eq('user_id', currentUser.id);
+      if (error) {
+        notify(`Törlési hiba: ${error.message}`);
+      }
+    }
+
+    async function saveProfileToSupabase() {
+      if (!sb || !currentUser) return;
+      const { error } = await sb.from('profiles').upsert({
+        user_id: currentUser.id,
+        name: profile.name || 'Alkotó',
+        role: profile.role || '',
+        avatar: profile.avatar || '',
+        theme_mode: themeMode,
+        background_style: backgroundStyle,
+        updated_at: new Date().toISOString(),
+      });
+      if (error) {
+        notify(`Profil mentési hiba: ${error.message}`);
+      }
+    }
+
+    // Format current date and time for session logs
+    function getTimestamp() {
+      return new Date().toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      });
+    }
+
+    // Escape HTML to prevent XSS from user-entered text
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Display a temporary inline status pill instead of alert()
+    function notify(text) {
+      const box = document.getElementById('toastMessageBox');
+      const label = document.getElementById('toastMessageText');
+      label.textContent = text;
+      box.classList.remove('hidden');
+      box.classList.add('inline-flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('inline-flex');
+      }, 3200);
+    }
+
+    // ==================== AUTH MODAL CONTROLS ====================
+    function setAuthMode(nextMode) {
+      authMode = nextMode;
+      authFeedbackText.classList.add('hidden');
+      authFeedbackText.textContent = '';
+
+      if (authMode === 'signup') {
+        authModalTitle.textContent = 'Regisztráció';
+        authSubmitBtn.textContent = 'Fiók létrehozása';
+        authNameGroup.classList.remove('hidden');
+        authTabSignup.className = 'py-1.5 px-3 rounded-lg text-xs font-semibold bg-studio-ink text-studio-bg transition cursor-pointer';
+        authTabLogin.className = 'py-1.5 px-3 rounded-lg text-xs font-semibold text-studio-muted hover:text-studio-ink transition cursor-pointer';
+      } else {
+        authModalTitle.textContent = 'Bejelentkezés';
+        authSubmitBtn.textContent = 'Belépés';
+        authNameGroup.classList.add('hidden');
+        authTabLogin.className = 'py-1.5 px-3 rounded-lg text-xs font-semibold bg-studio-ink text-studio-bg transition cursor-pointer';
+        authTabSignup.className = 'py-1.5 px-3 rounded-lg text-xs font-semibold text-studio-muted hover:text-studio-ink transition cursor-pointer';
+      }
+    }
+
+    function openAuthModal(mode = 'login') {
+      if (!isSupabaseConfigured) {
+        notify('Előbb írd be a SUPABASE_URL és SUPABASE_ANON_KEY értékeket a kódban.');
+        return;
+      }
+      setAuthMode(mode);
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      document.getElementById('authEmailInput').focus();
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    document.getElementById('openAuthBtn').addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+    authTabLogin.addEventListener('click', () => setAuthMode('login'));
+    authTabSignup.addEventListener('click', () => setAuthMode('signup'));
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+
+      const email = document.getElementById('authEmailInput').value.trim();
+      const password = document.getElementById('authPasswordInput').value;
+      const displayName = document.getElementById('authDisplayNameInput').value.trim() || 'Alkotó';
+
+      authFeedbackText.classList.add('hidden');
+      authSubmitBtn.disabled = true;
+
+      try {
+        if (authMode === 'signup') {
+          const { data, error } = await sb.auth.signUp({
+            email,
+            password,
+            options: { data: { name: displayName } },
+          });
+          if (error) {
+            authFeedbackText.textContent = error.message;
+            authFeedbackText.classList.remove('hidden');
+            return;
+          }
+          if (data.user) {
+            await sb.from('profiles').upsert({
+              user_id: data.user.id,
+              name: displayName,
+              role: '',
+              avatar: '',
+              theme_mode: themeMode,
+              background_style: backgroundStyle,
+            });
+          }
+          if (data.session) {
+            closeAuthModal();
+            notify('Sikeres regisztráció és belépés!');
+          } else {
+            authFeedbackText.textContent = 'Sikeres regisztráció! Ha be van kapcsolva az e-mail megerősítés, kattints a levélben lévő linkre, majd lépj be.';
+            authFeedbackText.classList.remove('hidden');
+          }
+        } else {
+          const { error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) {
+            authFeedbackText.textContent = error.message;
+            authFeedbackText.classList.remove('hidden');
+            return;
+          }
+          closeAuthModal();
+          notify('Sikeres bejelentkezés!');
+        }
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      currentUser = null;
+      projects = [];
+      unifiedCalendarCache = [];
+      profile = { name: 'Alkotó', role: '', avatar: '' };
+      updateAuthUI();
+      renderProfileUI();
+      renderFilterBars();
+      renderProjects();
+      closeProfilePopover();
+      notify('Kijelentkeztél');
+    });
+
+    // ==================== CALENDAR RENDERING ====================
+    function formatDateKey(year, monthIndex, day) {
+      const m = String(monthIndex + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function getCalendarEntries() {
+      if (calendarScope === 'unified') {
+        return unifiedCalendarCache;
+      }
+      return projects.map((p) => ({
+        ...p,
+        _moduleMode: workspaceMode,
+        _moduleLabel: getActiveConfig().label,
+      }));
+    }
+
+    function renderCalendarModal() {
+      const badge = document.getElementById('calendarScopeBadge');
+      const title = document.getElementById('calendarModalTitle');
+      const monthLabel = document.getElementById('calMonthLabel');
+      const daysGrid = document.getElementById('calendarDaysGrid');
+      const dayTitle = document.getElementById('calSelectedDayTitle');
+      const dayCount = document.getElementById('calSelectedDayCount');
+      const dayItemsBox = document.getElementById('calSelectedDayItems');
+
+      if (calendarScope === 'unified') {
+        badge.textContent = 'Egyesített naptár';
+        title.textContent = 'Hobbi + Tanulás naptár';
+      } else {
+        badge.textContent = getActiveConfig().label;
+        title.textContent = `${getActiveConfig().label} naptár`;
+      }
+
+      const monthDate = new Date(calYear, calMonth, 1);
+      monthLabel.textContent = monthDate.toLocaleDateString('hu-HU', {
+        year: 'numeric',
+        month: 'long',
+      });
+
+      const allEntries = getCalendarEntries().filter((item) => Boolean(item.calendarDate));
+      const byDate = {};
+      allEntries.forEach((item) => {
+        if (!byDate[item.calendarDate]) byDate[item.calendarDate] = [];
+        byDate[item.calendarDate].push(item);
+      });
+
+      const firstWeekday = (monthDate.getDay() + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstWeekday; i++) {
+        cellsHtml += `<div class="h-20 rounded-xl bg-studio-bg/40 border border-transparent"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = formatDateKey(calYear, calMonth, day);
+        const items = byDate[key] || [];
+        const isSelected = calSelectedDate === key;
+
+        const dotsHtml = items.slice(0, 4).map((it) => {
+          const col = escapeHtml(it.calendarColor || '#F59E0B');
+          return `<span class="w-2.5 h-2.5 rounded-full inline-block shrink-0 border border-black/15" style="background-color:${col}" title="${escapeHtml(it.title)}"></span>`;
+        }).join('');
+
+        const extraBadge = items.length > 4
+          ? `<span class="text-[10px] font-bold text-studio-muted">+${items.length - 4}</span>`
+          : '';
+
+        cellsHtml += `
+          <button
+            type="button"
+            data-date-key="${key}"
+            class="cal-day-cell h-20 p-1.5 rounded-xl border text-left flex flex-col justify-between transition cursor-pointer ${
+              isSelected
+                ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-400/40 text-stone-950'
+                : 'bg-studio-bg border-studio-border text-studio-ink hover:border-amber-400'
+            }"
+          >
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-bold">${day}</span>
+              ${items.length > 0 ? `<span class="text-[10px] font-semibold px-1.5 rounded-full bg-studio-card border border-studio-border text-studio-muted">${items.length}</span>` : ''}
+            </div>
+            <div class="flex items-center flex-wrap gap-1">
+              ${dotsHtml}
+              ${extraBadge}
+            </div>
+          </button>
+        `;
+      }
+
+      daysGrid.innerHTML = cellsHtml;
+
+      daysGrid.querySelectorAll('.cal-day-cell').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calSelectedDate = btn.dataset.dateKey;
+          renderCalendarModal();
+        });
+      });
+
+      const selectedList = byDate[calSelectedDate] || [];
+      dayTitle.textContent = `Nap: ${calSelectedDate}`;
+      dayCount.textContent = `${selectedList.length} elem`;
+
+      if (selectedList.length === 0) {
+        dayItemsBox.innerHTML = `<p class="text-xs text-studio-muted italic">Erre a napra nincs beütemezett projekt.</p>`;
+      } else {
+        dayItemsBox.innerHTML = selectedList.map((item) => {
+          const col = escapeHtml(item.calendarColor || '#F59E0B');
+          return `
+            <div class="p-3 rounded-xl bg-studio-bg border border-studio-border flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/15" style="background-color:${col}"></span>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-studio-ink truncate">${escapeHtml(item.title)}</div>
+                  <div class="text-[11px] text-studio-muted">
+                    ${calendarScope === 'unified' ? `<span class="font-semibold text-studio-ink">${escapeHtml(item._moduleLabel)}</span> • ` : ''}${escapeHtml(item.category)} • ${escapeHtml(item.status)}
+                  </div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-studio-ink shrink-0">${Number(item.progress) || 0}%</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    async function openCalendarModal(scope = 'module') {
+      if (scope === 'unified') {
+        if (!currentUser) {
+          openAuthModal('login');
+          return;
+        }
+        await loadUnifiedProjectsFromSupabase();
+      }
+      calendarScope = scope;
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      calSelectedDate = formatDateKey(calYear, calMonth, now.getDate());
+      renderCalendarModal();
+      calendarModal.classList.remove('hidden');
+      calendarModal.classList.add('flex');
+    }
+
+    function closeCalendarModal() {
+      calendarModal.classList.add('hidden');
+      calendarModal.classList.remove('flex');
+    }
+
+    document.getElementById('openModuleCalendarBtn').addEventListener('click', () => openCalendarModal('module'));
+    document.getElementById('openUnifiedCalendarBtn').addEventListener('click', async () => {
+      closeProfilePopover();
+      await openCalendarModal('unified');
+    });
+    document.getElementById('closeCalendarModalBtn').addEventListener('click', closeCalendarModal);
+    document.getElementById('doneCalendarModalBtn').addEventListener('click', closeCalendarModal);
+
+    document.getElementById('calPrevMonthBtn').addEventListener('click', () => {
+      calMonth -= 1;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear -= 1;
+      }
+      renderCalendarModal();
+    });
+
+    document.getElementById('calNextMonthBtn').addEventListener('click', () => {
+      calMonth += 1;
+      if (calMonth > 11) {
+        calMonth = 0;
+        calYear += 1;
+      }
+      renderCalendarModal();
+    });
+
+    function openDonePhotoPrompt(projectId) {
+      if (workspaceMode !== 'hobby') return;
+      const proj = projects.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      pendingDonePhotoProjectId = projectId;
+      pendingDonePhotoDataUrl = proj.donePhoto || '';
+      donePhotoFileInput.value = '';
+
+      document.getElementById('donePhotoProjectTitle').textContent = proj.title;
+      if (pendingDonePhotoDataUrl) {
+        donePhotoPreviewImg.src = pendingDonePhotoDataUrl;
+        donePhotoPreviewBox.classList.remove('hidden');
+      } else {
+        donePhotoPreviewImg.removeAttribute('src');
+        donePhotoPreviewBox.classList.add('hidden');
+      }
+
+      donePhotoModal.classList.remove('hidden');
+      donePhotoModal.classList.add('flex');
+      donePhotoFileInput.focus();
+    }
+
+    function closeDonePhotoPrompt() {
+      donePhotoModal.classList.add('hidden');
+      donePhotoModal.classList.remove('flex');
+      pendingDonePhotoProjectId = null;
+      pendingDonePhotoDataUrl = '';
+      donePhotoFileInput.value = '';
+    }
+
+    donePhotoFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingDonePhotoDataUrl = String(reader.result || '');
+        donePhotoPreviewImg.src = pendingDonePhotoDataUrl;
+        donePhotoPreviewBox.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    donePhotoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const proj = projects.find((p) => p.id === pendingDonePhotoProjectId);
+      if (proj && pendingDonePhotoDataUrl) {
+        proj.donePhoto = pendingDonePhotoDataUrl;
+        proj.lastUpdated = getTimestamp();
+        proj.logs.unshift({
+          timestamp: getTimestamp(),
+          note: 'Saved completion photo.',
+        });
+        await upsertProjectToSupabase(proj);
+        renderProjects();
+        notify(`Kép mentve: "${proj.title}"`);
+      }
+      closeDonePhotoPrompt();
+    });
+
+    document.getElementById('skipDonePhotoBtn').addEventListener('click', closeDonePhotoPrompt);
+    document.getElementById('closeDonePhotoModalBtn').addEventListener('click', closeDonePhotoPrompt);
+
+    async function switchWorkspaceMode(nextMode) {
+      if (!WORKSPACE_CONFIGS[nextMode] || nextMode === workspaceMode) return;
+      workspaceMode = nextMode;
+      localStorage.setItem(MODE_STORAGE_KEY, workspaceMode);
+      selectedCategory = 'All';
+      selectedStatus = 'All';
+      searchQuery = '';
+      pendingDeleteId = null;
+      document.getElementById('searchInput').value = '';
+      updateWorkspaceChrome();
+      await loadProjectsFromSupabase();
+      notify(`Munkaterület: ${getActiveConfig().label}`);
+    }
+
+    // Render top category filter pills and update bottom status dock counts & active styling
+    function renderFilterBars() {
+      const cfg = getActiveConfig();
+      const catBar = document.getElementById('categoryFilterBar');
+
+      catBar.innerHTML = cfg.categories.map((cat) => {
+        const active = selectedCategory === cat;
+        const cls = active
+          ? 'bg-studio-ink text-studio-bg border-studio-ink'
+          : 'bg-studio-card text-studio-muted border-studio-border hover:border-stone-400 hover:text-studio-ink';
+        return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap transition cursor-pointer ${cls}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      catBar.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.dataset.cat;
+          renderFilterBars();
+          renderProjects();
+        });
+      });
+
+      updateBottomDock();
+    }
+
+    // Update counts and active visual state in the persistent bottom status dock
+    function updateBottomDock() {
+      const counts = {
+        All: projects.length,
+        Idea: projects.filter((p) => p.status === 'Idea').length,
+        'In Progress': projects.filter((p) => p.status === 'In Progress').length,
+        Done: projects.filter((p) => p.status === 'Done').length,
+      };
+
+      STATUSES.forEach((st) => {
+        const countEl = document.getElementById(`dock-count-${st}`);
+        if (countEl) countEl.textContent = counts[st] ?? 0;
+      });
+
+      document.querySelectorAll('.dock-status-btn').forEach((btn) => {
+        const st = btn.dataset.dockStatus;
+        const isActive = selectedStatus === st;
+        const badge = btn.querySelector('.dock-badge');
+
+        if (isActive) {
+          btn.className =
+            'dock-status-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold bg-amber-100 text-amber-950 transition cursor-pointer';
+          if (badge) {
+            badge.className = 'dock-badge text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-600 text-white';
+          }
+        } else {
+          btn.className =
+            'dock-status-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-medium text-studio-muted hover:bg-studio-bg hover:text-studio-ink transition cursor-pointer';
+          if (badge) {
+            badge.className = 'dock-badge text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-studio-bg border border-studio-border text-studio-ink';
+          }
+        }
+      });
+    }
+
+    // Filter projects by category, status, and search query
+    function getFilteredProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      return projects.filter((proj) => {
+        const matchesCat = selectedCategory === 'All' || proj.category === selectedCategory;
+        const matchesStatus = selectedStatus === 'All' || proj.status === selectedStatus;
+        const matchesSearch =
+          !q ||
+          proj.title.toLowerCase().includes(q) ||
+          (proj.ideaNotes || '').toLowerCase().includes(q) ||
+          (proj.nextAction || '').toLowerCase().includes(q) ||
+          (proj.supplies || '').toLowerCase().includes(q) ||
+          proj.category.toLowerCase().includes(q);
+        return matchesCat && matchesStatus && matchesSearch;
+      });
+    }
+
+    // Render project cards into the grid
+    function renderProjects(spotlightId = null) {
+      updateBottomDock();
+      const cfg = getActiveConfig();
+
+      const grid = document.getElementById('projectsGrid');
+      const empty = document.getElementById('emptyState');
+      const emptyTitle = document.getElementById('emptyStateTitle');
+      const emptyDesc = document.getElementById('emptyStateDesc');
+      const countEl = document.getElementById('projectSummaryCount');
+      const visible = getFilteredProjects();
+
+      const statusLabel = selectedStatus === 'All' ? 'all statuses' : `"${getStatusLabel(selectedStatus)}"`;
+      countEl.textContent = currentUser
+        ? `Showing ${visible.length} of ${projects.length} projects (${statusLabel})`
+        : 'Jelentkezz be a fiókodba a saját projektjeid megtekintéséhez';
+
+      if (visible.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        if (!currentUser) {
+          emptyTitle.textContent = 'Jelentkezz be a projektekhez';
+          emptyDesc.textContent = 'A regisztrációhoz kötött hobbi és tanulás projektjeid itt jelennek meg belépés után.';
+        } else {
+          emptyTitle.textContent = 'No matching projects';
+          emptyDesc.textContent = 'Try switching status tabs in the bottom dock, clearing your search, or adding a new project with the + button.';
+        }
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const isAllView = selectedStatus === 'All';
+
+      grid.innerHTML = visible.map((proj) => {
+        const badgeClass = cfg.categoryStyles[proj.category] || 'bg-stone-100 text-stone-800 border-stone-200';
+        const latestLog = proj.logs && proj.logs.length > 0 ? proj.logs[0] : null;
+        const isIdea = proj.status === 'Idea';
+        const isDone = proj.status === 'Done';
+        const isConfirmingDelete = pendingDeleteId === proj.id;
+        const isHighlighted = spotlightId === proj.id;
+
+        const showGiftTag = workspaceMode === 'hobby' && proj.isGift;
+        const giftBadge = showGiftTag
+          ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border bg-amber-50 text-amber-900 border-amber-200">gift</span>`
+          : '';
+
+        const calColor = escapeHtml(proj.calendarColor || '#F59E0B');
+        const calBadge = proj.calendarDate
+          ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-studio-bg border border-studio-border text-studio-ink"><span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background-color:${calColor}"></span>${escapeHtml(proj.calendarDate)}</span>`
+          : `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-md bg-studio-bg border border-studio-border text-studio-muted"><span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background-color:${calColor}"></span>Naptárszín</span>`;
+
+        const metaBadges = [
+          calBadge,
+          proj.needsPurchase ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-studio-bg border border-studio-border text-studio-ink">Vásárolni kell</span>` : '',
+        ].filter(Boolean).join(' ');
+
+        const suppliesRow = proj.supplies
+          ? `<p class="text-xs text-studio-muted mb-3"><span class="font-semibold text-studio-ink">Kellékek:</span> ${escapeHtml(proj.supplies)}</p>`
+          : '';
+
+        const donePhotoBlock = workspaceMode === 'hobby' && proj.donePhoto
+          ? `
+            <div class="mb-3 rounded-xl overflow-hidden border border-studio-border bg-studio-bg">
+              <img src="${proj.donePhoto}" alt="${escapeHtml(proj.title)}" class="w-full h-36 object-cover" />
+            </div>
+          `
+          : '';
+
+        const titleClass = isDone
+          ? (isAllView ? 'text-studio-ink inline-flex items-center gap-1.5' : 'line-through text-studio-muted')
+          : 'text-studio-ink';
+
+        const doneCheckIcon = isDone && isAllView
+          ? `<i data-lucide="check" class="w-4 h-4 text-emerald-600 stroke-[2.75] shrink-0"></i>`
+          : '';
+
+        const cardToneClass = isAllView && isIdea
+          ? 'opacity-60'
+          : (!isAllView && isDone ? 'opacity-85' : '');
+
+        const progressSliderBlock = `
+          <div class="mb-4">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-studio-muted font-medium">Progress</span>
+              <span id="progress-label-${proj.id}" class="font-bold text-studio-ink">${proj.progress}%</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="${proj.progress}"
+              data-id="${proj.id}"
+              aria-label="Progress percentage for ${escapeHtml(proj.title)}"
+              class="card-progress-slider w-full h-1.5 bg-studio-border rounded-lg cursor-pointer"
+            />
+          </div>
+        `;
+
+        const bodySection = isIdea
+          ? `
+            ${progressSliderBlock}
+
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="idea-notes-${proj.id}" class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                  <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                  <span>Idea Notes & Sparks</span>
+                </label>
+                <button
+                  type="button"
+                  data-id="${proj.id}"
+                  class="start-idea-btn text-[11px] font-semibold text-amber-900 hover:text-stone-950 bg-amber-200/70 hover:bg-amber-200 px-2 py-0.5 rounded-md transition cursor-pointer"
+                >
+                  Start Project →
+                </button>
+              </div>
+              <textarea
+                id="idea-notes-${proj.id}"
+                rows="3"
+                data-id="${proj.id}"
+                placeholder="Write raw notes, references, or rough thoughts..."
+                class="card-idea-notes w-full bg-transparent text-xs sm:text-sm text-stone-900 leading-relaxed resize-y focus:bg-white focus:p-2 focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all"
+              >${escapeHtml(proj.ideaNotes || '')}</textarea>
+            </div>
+          `
+          : `
+            ${progressSliderBlock}
+
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3">
+              <label class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900 mb-1">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                <span>Next 15-Minute Action</span>
+              </label>
+              <input
+                type="text"
+                value="${escapeHtml(proj.nextAction)}"
+                data-id="${proj.id}"
+                aria-label="Next 15-minute action for ${escapeHtml(proj.title)}"
+                class="card-next-action w-full bg-transparent text-xs sm:text-sm text-stone-900 font-medium focus:bg-white focus:px-2 focus:py-1 focus:rounded-md focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all"
+              />
+            </div>
+          `;
+
+        return `
+          <article
+            id="project-card-${proj.id}"
+            class="bg-studio-card rounded-2xl border border-studio-border p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-4 ${isHighlighted ? 'spotlight-card' : ''} ${cardToneClass}"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center flex-wrap gap-1.5">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                    ${escapeHtml(proj.category)}
+                  </span>
+                  ${giftBadge}
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <select
+                    data-id="${proj.id}"
+                    aria-label="Status for ${escapeHtml(proj.title)}"
+                    class="card-status-select text-xs font-medium bg-studio-bg border border-studio-border hover:opacity-90 text-studio-ink rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+                  >
+                    ${['Idea', 'In Progress', 'Done'].map((st) => `
+                      <option value="${st}" ${proj.status === st ? 'selected' : ''}>${escapeHtml(getStatusLabel(st))}</option>
+                    `).join('')}
+                  </select>
+
+                  <button
+                    type="button"
+                    data-id="${proj.id}"
+                    title="Szerkesztés"
+                    aria-label="Edit ${escapeHtml(proj.title)}"
+                    class="card-edit-btn inline-flex items-center justify-center p-1.5 rounded-lg text-xs font-medium text-studio-muted hover:text-studio-ink hover:bg-studio-bg transition cursor-pointer"
+                  >
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-id="${proj.id}"
+                    title="${isConfirmingDelete ? 'Click again to confirm deletion' : 'Delete project'}"
+                    aria-label="Delete ${escapeHtml(proj.title)}"
+                    class="card-delete-btn inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
+                      isConfirmingDelete
+                        ? 'bg-red-600 text-white'
+                        : 'text-studio-muted hover:text-red-600 hover:bg-red-50'
+                    }"
+                  >
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    ${isConfirmingDelete ? '<span>Confirm?</span>' : ''}
+                  </button>
+                </div>
+              </div>
+
+              <h2 class="font-semibold text-lg leading-snug mb-2 ${titleClass}">
+                <span>${escapeHtml(proj.title)}</span>
+                ${doneCheckIcon}
+              </h2>
+
+              ${donePhotoBlock}
+              ${metaBadges ? `<div class="flex flex-wrap gap-1.5 mb-2">${metaBadges}</div>` : ''}
+              ${suppliesRow}
+
+              ${bodySection}
+            </div>
+
+            <div class="pt-3 border-t border-studio-border flex items-center justify-between gap-2.5">
+              <div class="text-xs text-studio-muted truncate flex-1">
+                ${
+                  latestLog
+                    ? `<span class="font-medium text-studio-ink">${escapeHtml(latestLog.timestamp)}:</span> ${escapeHtml(latestLog.note)}`
+                    : '<span>No session notes yet</span>'
+                }
+              </div>
+
+              <button
+                type="button"
+                data-id="${proj.id}"
+                class="card-log-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-bg border border-studio-border hover:opacity-90 text-studio-ink shrink-0 transition cursor-pointer"
+              >
+                <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+                <span>Log (${proj.logs ? proj.logs.length : 0})</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+      bindCardListeners();
+    }
+
+    // Helper to promote an Idea into In Progress while preserving its notes
+    async function promoteIdeaToInProgress(projectId, customReason = null) {
+      const proj = projects.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      const fromLabel = getStatusLabel('Idea');
+      proj.status = 'In Progress';
+      proj.lastUpdated = getTimestamp();
+      if (!proj.nextAction || proj.nextAction === 'Define the first 15-minute step') {
+        proj.nextAction = proj.ideaNotes
+          ? 'Review idea notes & take first 15-min step'
+          : 'Define the first 15-minute step';
+      }
+      const notePrefix = customReason || `Moved from ${fromLabel} → In Progress.`;
+      const notesDetail = proj.ideaNotes && proj.ideaNotes.trim() ? ` Notes: "${proj.ideaNotes.trim()}"` : '';
+      proj.logs.unshift({
+        timestamp: getTimestamp(),
+        note: `${notePrefix}${notesDetail}`,
+      });
+      await upsertProjectToSupabase(proj);
+      renderProjects();
+      notify(`"${proj.title}" moved to In Progress`);
+    }
+
+    // Attach event listeners to interactive controls inside project cards
+    function bindCardListeners() {
+      document.querySelectorAll('.card-edit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openEditProjectModal(btn.dataset.id));
+      });
+
+      document.querySelectorAll('.card-status-select').forEach((select) => {
+        select.addEventListener('change', async (e) => {
+          const proj = projects.find((p) => p.id === e.target.dataset.id);
+          if (!proj) return;
+          const newStatus = e.target.value;
+          const oldStatus = proj.status;
+          const becameDone = newStatus === 'Done' && oldStatus !== 'Done';
+          proj.status = newStatus;
+          if (newStatus === 'Done') proj.progress = 100;
+          proj.lastUpdated = getTimestamp();
+          proj.logs.unshift({
+            timestamp: getTimestamp(),
+            note: `Status changed: ${getStatusLabel(oldStatus)} → ${getStatusLabel(newStatus)}.`,
+          });
+          await upsertProjectToSupabase(proj);
+          renderProjects();
+          notify(`"${proj.title}" moved to ${getStatusLabel(newStatus)}`);
+          if (becameDone && workspaceMode === 'hobby') {
+            openDonePhotoPrompt(proj.id);
+          }
+        });
+      });
+
+      document.querySelectorAll('.start-idea-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await promoteIdeaToInProgress(btn.dataset.id);
+        });
+      });
+
+      document.querySelectorAll('.card-idea-notes').forEach((textarea) => {
+        textarea.addEventListener('change', async (e) => {
+          const proj = projects.find((p) => p.id === e.target.dataset.id);
+          if (!proj) return;
+          proj.ideaNotes = e.target.value;
+          proj.lastUpdated = getTimestamp();
+          await upsertProjectToSupabase(proj);
+          notify('Idea notes saved');
+        });
+      });
+
+      document.querySelectorAll('.card-progress-slider').forEach((slider) => {
+        slider.addEventListener('input', (e) => {
+          const label = document.getElementById(`progress-label-${e.target.dataset.id}`);
+          if (label) label.textContent = `${e.target.value}%`;
+        });
+
+        slider.addEventListener('change', async (e) => {
+          const proj = projects.find((p) => p.id === e.target.dataset.id);
+          if (!proj) return;
+          const newProgress = Number(e.target.value);
+          proj.progress = newProgress;
+          proj.lastUpdated = getTimestamp();
+          const ideaLabel = getStatusLabel('Idea');
+
+          if (proj.status === 'Idea' && newProgress > 1) {
+            if (newProgress === 100) {
+              proj.status = 'Done';
+              proj.logs.unshift({
+                timestamp: getTimestamp(),
+                note: `Moved from ${ideaLabel} → Done (100% progress).`,
+              });
+              await upsertProjectToSupabase(proj);
+              renderProjects();
+              notify(`"${proj.title}" moved to Done!`);
+              if (workspaceMode === 'hobby') {
+                openDonePhotoPrompt(proj.id);
+              }
+            } else {
+              await promoteIdeaToInProgress(proj.id, `Moved from ${ideaLabel} → In Progress (${newProgress}% progress).`);
+            }
+            return;
+          }
+
+          if (newProgress <= 1 && proj.status !== 'Idea') {
+            const prevStatus = proj.status;
+            proj.status = 'Idea';
+            proj.logs.unshift({
+              timestamp: getTimestamp(),
+              note: `Moved from ${getStatusLabel(prevStatus)} → ${ideaLabel} (${newProgress}% progress).`,
+            });
+            await upsertProjectToSupabase(proj);
+            renderProjects();
+            notify(`"${proj.title}" moved to ${ideaLabel}`);
+            return;
+          }
+
+          if (proj.progress === 100 && proj.status !== 'Done') {
+            proj.status = 'Done';
+            proj.logs.unshift({
+              timestamp: getTimestamp(),
+              note: 'Completed (100% progress).',
+            });
+            await upsertProjectToSupabase(proj);
+            renderProjects();
+            if (workspaceMode === 'hobby') {
+              openDonePhotoPrompt(proj.id);
+            }
+            return;
+          } else if (proj.status === 'Done' && newProgress < 100) {
+            proj.status = 'In Progress';
+            proj.logs.unshift({
+              timestamp: getTimestamp(),
+              note: `Moved from Done → In Progress (${newProgress}% progress).`,
+            });
+          }
+
+          await upsertProjectToSupabase(proj);
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll('.card-next-action').forEach((input) => {
+        input.addEventListener('change', async (e) => {
+          const proj = projects.find((p) => p.id === e.target.dataset.id);
+          const trimmed = e.target.value.trim();
+          if (!proj || !trimmed) {
+            renderProjects();
+            return;
+          }
+          proj.nextAction = trimmed;
+          await upsertProjectToSupabase(proj);
+          notify('Updated next 15-minute action');
+        });
+      });
+
+      document.querySelectorAll('.card-log-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openSessionLogModal(btn.dataset.id));
+      });
+
+      document.querySelectorAll('.card-delete-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          if (pendingDeleteId !== id) {
+            pendingDeleteId = id;
+            renderProjects();
+            setTimeout(() => {
+              if (pendingDeleteId === id) {
+                pendingDeleteId = null;
+                renderProjects();
+              }
+            }, 3500);
+            return;
+          }
+          const target = projects.find((p) => p.id === id);
+          projects = projects.filter((p) => p.id !== id);
+          pendingDeleteId = null;
+          await deleteProjectFromSupabase(id);
+          renderProjects();
+          notify(`Deleted "${target ? target.title : 'project'}"`);
+        });
+      });
+    }
+
+    // Bottom Dock Status Navigation Listeners
+    document.querySelectorAll('.dock-status-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStatus = btn.dataset.dockStatus;
+        renderProjects();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // New / Edit Project Modal controls
+    const newProjectModal = document.getElementById('newProjectModal');
+    const newProjectModalTitle = document.getElementById('newProjectModalTitle');
+    const submitNewProjectBtn = document.getElementById('submitNewProjectBtn');
+    const newProjectForm = document.getElementById('newProjectForm');
+    const newStatusSelect = document.getElementById('newStatusSelect');
+    const newIdeaNotesGroup = document.getElementById('newIdeaNotesGroup');
+    const newActiveFieldsGroup = document.getElementById('newActiveFieldsGroup');
+    const newProgressInput = document.getElementById('newProgressInput');
+    const newProgressValue = document.getElementById('newProgressValue');
+    const newIdeaProgressHint = document.getElementById('newIdeaProgressHint');
+    const newCalendarDateInput = document.getElementById('newCalendarDateInput');
+    const newCalendarColorCustom = document.getElementById('newCalendarColorCustom');
+
+    document.querySelectorAll('.cal-color-btn').forEach((btn) => {
+      btn.style.backgroundColor = btn.dataset.color;
+      btn.addEventListener('click', () => {
+        setNewCalendarColor(btn.dataset.color);
+      });
+    });
+
+    newCalendarColorCustom.addEventListener('input', (e) => {
+      setNewCalendarColor(e.target.value);
+    });
+
+    function syncNewProjectModalFields() {
+      const isIdea = newStatusSelect.value === 'Idea';
+      if (isIdea) {
+        newIdeaNotesGroup.classList.remove('hidden');
+        newActiveFieldsGroup.classList.add('hidden');
+        newIdeaProgressHint.classList.remove('hidden');
+      } else {
+        newIdeaNotesGroup.classList.add('hidden');
+        newActiveFieldsGroup.classList.remove('hidden');
+        newIdeaProgressHint.classList.add('hidden');
+      }
+    }
+
+    newStatusSelect.addEventListener('change', syncNewProjectModalFields);
+
+    function openNewProjectModal() {
+      if (!currentUser) {
+        openAuthModal('login');
+        notify('Új projekt felvételéhez jelentkezz be!');
+        return;
+      }
+      editingProjectId = null;
+      newProjectForm.reset();
+      syncNewProjectCategoryOptions();
+      newProjectModalTitle.textContent = workspaceMode === 'study'
+        ? 'Új tanulmányi projekt'
+        : 'Create New Project';
+      submitNewProjectBtn.textContent = 'Add Project';
+      newStatusSelect.value = 'Idea';
+      newCalendarDateInput.value = formatDateKey(
+        new Date().getFullYear(),
+        new Date().getMonth(),
+        new Date().getDate()
+      );
+      setNewCalendarColor('#F59E0B');
+      newProgressInput.value = 0;
+      newProgressValue.textContent = `${newProgressInput.value}%`;
+      syncNewProjectModalFields();
+      newProjectModal.classList.remove('hidden');
+      newProjectModal.classList.add('flex');
+      document.getElementById('newTitleInput').focus();
+    }
+
+    function openEditProjectModal(projectId) {
+      const proj = projects.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      editingProjectId = projectId;
+      newProjectForm.reset();
+      syncNewProjectCategoryOptions();
+      newProjectModalTitle.textContent = 'Projekt szerkesztése';
+      submitNewProjectBtn.textContent = 'Mentés';
+
+      document.getElementById('newTitleInput').value = proj.title || '';
+      document.getElementById('newCategorySelect').value = proj.category || getActiveConfig().categories[1] || '';
+      newStatusSelect.value = proj.status || 'Idea';
+      newCalendarDateInput.value = proj.calendarDate || '';
+      setNewCalendarColor(proj.calendarColor || '#F59E0B');
+      document.getElementById('newSuppliesInput').value = proj.supplies || '';
+      document.getElementById('newIsGiftInput').checked = Boolean(proj.isGift);
+      document.getElementById('newNeedsPurchaseInput').checked = Boolean(proj.needsPurchase);
+      document.getElementById('newIdeaNotesInput').value = proj.ideaNotes || '';
+      document.getElementById('newNextActionInput').value = proj.nextAction || '';
+
+      const progVal = Number(proj.progress) || 0;
+      newProgressInput.value = progVal;
+      newProgressValue.textContent = `${progVal}%`;
+      syncNewProjectModalFields();
+
+      newProjectModal.classList.remove('hidden');
+      newProjectModal.classList.add('flex');
+      document.getElementById('newTitleInput').focus();
+    }
+
+    function closeNewProjectModal() {
+      newProjectModal.classList.add('hidden');
+      newProjectModal.classList.remove('flex');
+      editingProjectId = null;
+    }
+
+    document.getElementById('openNewProjectBtn').addEventListener('click', openNewProjectModal);
+    document.getElementById('closeNewProjectBtn').addEventListener('click', closeNewProjectModal);
+    document.getElementById('cancelNewProjectBtn').addEventListener('click', closeNewProjectModal);
+
+    newProgressInput.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      newProgressValue.textContent = `${val}%`;
+      if (newStatusSelect.value === 'Idea' && val > 1) {
+        newStatusSelect.value = 'In Progress';
+        syncNewProjectModalFields();
+        notify('Status switched to In Progress (> 1% progress)');
+      } else if (val <= 1 && newStatusSelect.value !== 'Idea') {
+        newStatusSelect.value = 'Idea';
+        syncNewProjectModalFields();
+      } else if (val === 100) {
+        newStatusSelect.value = 'Done';
+        syncNewProjectModalFields();
+      } else if (newStatusSelect.value === 'Done' && val < 100) {
+        newStatusSelect.value = 'In Progress';
+        syncNewProjectModalFields();
+      }
+    });
+
+    newProjectForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+
+      const title = document.getElementById('newTitleInput').value.trim();
+      const category = document.getElementById('newCategorySelect').value;
+      const calendarDate = newCalendarDateInput.value || '';
+      const calendarColor = selectedNewCalendarColor || '#F59E0B';
+      const progressVal = Number(newProgressInput.value);
+      let status = newStatusSelect.value;
+
+      if (status === 'Idea' && progressVal > 1) {
+        status = 'In Progress';
+      } else if (progressVal <= 1) {
+        status = 'Idea';
+      }
+
+      const supplies = document.getElementById('newSuppliesInput').value.trim();
+      const isGift = document.getElementById('newIsGiftInput').checked;
+      const needsPurchase = document.getElementById('newNeedsPurchaseInput').checked;
+      const ideaNotes = document.getElementById('newIdeaNotesInput').value.trim();
+      const rawNextAction = document.getElementById('newNextActionInput').value.trim();
+      const progress = status === 'Done' ? 100 : progressVal;
+
+      if (!title) return;
+
+      if (editingProjectId) {
+        const existing = projects.find((p) => p.id === editingProjectId);
+        if (existing) {
+          const becameDone = status === 'Done' && existing.status !== 'Done';
+          existing.title = title;
+          existing.category = category;
+          existing.status = status;
+          existing.progress = progress;
+          existing.calendarDate = calendarDate;
+          existing.calendarColor = calendarColor;
+          existing.supplies = supplies;
+          existing.isGift = isGift;
+          existing.needsPurchase = needsPurchase;
+          existing.ideaNotes = ideaNotes;
+          if (rawNextAction) existing.nextAction = rawNextAction;
+          existing.lastUpdated = getTimestamp();
+          existing.logs.unshift({
+            timestamp: getTimestamp(),
+            note: 'Adatlap szerkesztve.',
+          });
+          await upsertProjectToSupabase(existing);
+          renderFilterBars();
+          renderProjects(existing.id);
+          closeNewProjectModal();
+          notify(`Mentve: "${title}"`);
+          if (becameDone && workspaceMode === 'hobby') {
+            openDonePhotoPrompt(existing.id);
+          }
+        }
+        return;
+      }
+
+      const created = {
+        id: `proj-${Date.now()}`,
+        title,
+        category,
+        status,
+        progress,
+        calendarDate,
+        calendarColor,
+        lastUpdated: getTimestamp(),
+        ideaNotes,
+        nextAction: rawNextAction || 'Define the first 15-minute step',
+        supplies,
+        isGift,
+        needsPurchase,
+        donePhoto: '',
+        logs: [
+          {
+            timestamp: getTimestamp(),
+            note: status === 'Idea' ? 'Idea captured.' : 'Project created.',
+          },
+        ],
+      };
+
+      projects.unshift(created);
+      await upsertProjectToSupabase(created);
+      selectedCategory = 'All';
+      if (selectedStatus !== 'All' && selectedStatus !== status) {
+        selectedStatus = status;
+      }
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilterBars();
+      renderProjects(created.id);
+      closeNewProjectModal();
+      notify(`Added "${title}" to ${getStatusLabel(status)}`);
+      if (status === 'Done' && workspaceMode === 'hobby') {
+        openDonePhotoPrompt(created.id);
+      }
+    });
+
+    // Session Log Modal controls
+    const sessionLogModal = document.getElementById('sessionLogModal');
+
+    function openSessionLogModal(projectId) {
+      const cfg = getActiveConfig();
+      const proj = projects.find((p) => p.id === projectId);
+      if (!proj) return;
+
+      activeLogProjectId = projectId;
+      const badge = document.getElementById('logModalBadge');
+      badge.textContent = proj.category;
+      badge.className = `inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mb-1 ${cfg.categoryStyles[proj.category] || ''}`;
+      document.getElementById('logModalTitle').textContent = proj.title;
+
+      renderSessionLogs(proj);
+      sessionLogModal.classList.remove('hidden');
+      sessionLogModal.classList.add('flex');
+      document.getElementById('sessionNoteInput').focus();
+    }
+
+    function renderSessionLogs(proj) {
+      const list = document.getElementById('sessionLogList');
+      if (!proj.logs || proj.logs.length === 0) {
+        list.innerHTML = '<p class="text-xs text-studio-muted italic">No session notes recorded yet.</p>';
+        return;
+      }
+
+      list.innerHTML = proj.logs.map((entry) => `
+        <div class="p-3 rounded-xl bg-studio-bg border border-studio-border text-sm">
+          <div class="text-[11px] font-semibold text-amber-800 mb-0.5">${escapeHtml(entry.timestamp)}</div>
+          <p class="text-studio-ink">${escapeHtml(entry.note)}</p>
+        </div>
+      `).join('');
+    }
+
+    function closeSessionLogModal() {
+      sessionLogModal.classList.add('hidden');
+      sessionLogModal.classList.remove('flex');
+      activeLogProjectId = null;
+    }
+
+    document.getElementById('closeSessionLogBtn').addEventListener('click', closeSessionLogModal);
+    document.getElementById('doneSessionLogBtn').addEventListener('click', closeSessionLogModal);
+
+    document.getElementById('sessionNoteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('sessionNoteInput');
+      const note = input.value.trim();
+      const proj = projects.find((p) => p.id === activeLogProjectId);
+      if (!note || !proj) return;
+
+      proj.logs.unshift({
+        timestamp: getTimestamp(),
+        note,
+      });
+      await upsertProjectToSupabase(proj);
+      renderSessionLogs(proj);
+      renderProjects();
+      input.value = '';
+      notify('Session note saved');
+    });
+
+    // Random Active Project Spotlight Modal ("What should I work on?")
+    const spotlightModal = document.getElementById('spotlightModal');
+
+    function pickRandomActiveProject() {
+      const cfg = getActiveConfig();
+      const inProgressPool = projects.filter((p) => p.status === 'In Progress');
+      const fallbackPool = projects.filter((p) => p.status === 'Idea');
+      const activePool = inProgressPool.length > 0 ? inProgressPool : fallbackPool;
+
+      if (activePool.length === 0) {
+        notify('No "In Progress" or "Idea" projects available');
+        return;
+      }
+
+      const chosen = activePool[Math.floor(Math.random() * activePool.length)];
+      currentSpotlightId = chosen.id;
+
+      const catBadge = document.getElementById('spotlightCategory');
+      catBadge.textContent = `${chosen.category} • ${getStatusLabel(chosen.status)}`;
+      catBadge.className = `inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mb-1.5 ${cfg.categoryStyles[chosen.category] || ''}`;
+
+      document.getElementById('spotlightProjectTitle').textContent = chosen.title;
+      document.getElementById('spotlightNextAction').textContent =
+        chosen.status === 'Idea'
+          ? chosen.ideaNotes || 'Review your idea notes and pick a tiny first step.'
+          : chosen.nextAction;
+
+      spotlightModal.classList.remove('hidden');
+      spotlightModal.classList.add('flex');
+    }
+
+    function closeSpotlightModal() {
+      spotlightModal.classList.add('hidden');
+      spotlightModal.classList.remove('flex');
+    }
+
+    document.getElementById('spotlightBtn').addEventListener('click', pickRandomActiveProject);
+    document.getElementById('pickAnotherSpotlightBtn').addEventListener('click', pickRandomActiveProject);
+    document.getElementById('closeSpotlightModalBtn').addEventListener('click', closeSpotlightModal);
+
+    document.getElementById('jumpToSpotlightBtn').addEventListener('click', () => {
+      closeSpotlightModal();
+      selectedCategory = 'All';
+      selectedStatus = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilterBars();
+      renderProjects(currentSpotlightId);
+
+      const card = document.getElementById(`project-card-${currentSpotlightId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    // Search, Filter Reset, Sample Restore & Clear All controls
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      selectedCategory = 'All';
+      selectedStatus = 'All';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderFilterBars();
+      renderProjects();
+    });
+
+    document.getElementById('seedSampleBtn').addEventListener('click', async () => {
+      if (!currentUser) {
+        openAuthModal('login');
+        notify('Mintaprojektek mentéséhez jelentkezz be!');
+        return;
+      }
+      const cfg = getActiveConfig();
+      const seeded = structuredClone(cfg.seedProjects);
+      for (const item of seeded) {
+        await upsertProjectToSupabase(item);
+      }
+      await loadProjectsFromSupabase();
+      notify('Mintaprojektek betöltve a fiókodba');
+    });
+
+    document.getElementById('clearStorageBtn').addEventListener('click', async (e) => {
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      if (!pendingClearAll) {
+        pendingClearAll = true;
+        e.target.textContent = 'Kattints újra a törléshez';
+        setTimeout(() => {
+          pendingClearAll = false;
+          e.target.textContent = 'Összes projekt törlése';
+        }, 3500);
+        return;
+      }
+      if (sb) {
+        await sb
+          .from('projects')
+          .delete()
+          .eq('user_id', currentUser.id)
+          .eq('workspace_mode', workspaceMode);
+      }
+      projects = [];
+      pendingClearAll = false;
+      e.target.textContent = 'Összes projekt törlése';
+      renderProjects();
+      notify('Munkaterület projektjei törölve');
+    });
+
+    // Close modals when clicking backdrop
+    [newProjectModal, sessionLogModal, spotlightModal, donePhotoModal, calendarModal, authModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          if (modal === newProjectModal) {
+            editingProjectId = null;
+          }
+          if (modal === donePhotoModal) {
+            pendingDonePhotoProjectId = null;
+            pendingDonePhotoDataUrl = '';
+            donePhotoFileInput.value = '';
+          }
+        }
+      });
+    });
+
+    // Profilpanel logika + Téma/Stílus + Hobbi/Tanulás váltás
+    const profileBtn = document.getElementById('profileBtn');
+    const profilePopover = document.getElementById('profilePopover');
+    const profileForm = document.getElementById('profileForm');
+    const profileNameInput = document.getElementById('profileNameInput');
+    const profileRoleInput = document.getElementById('profileRoleInput');
+    const profileAvatarUrlInput = document.getElementById('profileAvatarUrlInput');
+    const profileAvatarFileInput = document.getElementById('profileAvatarFileInput');
+    const styleSelect = document.getElementById('styleSelect');
+
+    function getInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'HF';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function applyAvatarElement(imgEl, fallbackEl, avatarSrc, name) {
+      const initials = getInitials(name);
+      fallbackEl.textContent = initials;
+      if (avatarSrc) {
+        imgEl.src = avatarSrc;
+        imgEl.classList.remove('hidden');
+        fallbackEl.classList.add('hidden');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      }
+    }
+
+    function renderProfileUI() {
+      const displayName = profile.name?.trim() || 'Alkotó';
+
+      document.getElementById('headerProfileName').textContent = displayName;
+      document.getElementById('popoverDisplayName').textContent = displayName;
+
+      applyAvatarElement(
+        document.getElementById('headerAvatarImg'),
+        document.getElementById('headerAvatarFallback'),
+        profile.avatar,
+        displayName
+      );
+      applyAvatarElement(
+        document.getElementById('popoverAvatarImg'),
+        document.getElementById('popoverAvatarFallback'),
+        profile.avatar,
+        displayName
+      );
+    }
+
+    function loadLocalUiPrefs() {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        themeMode = savedTheme;
+      }
+      const savedStyle = localStorage.getItem(STYLE_STORAGE_KEY);
+      if (savedStyle && VALID_STYLES.includes(savedStyle)) {
+        backgroundStyle = savedStyle;
+      }
+      const savedMode = localStorage.getItem(MODE_STORAGE_KEY);
+      if (savedMode && WORKSPACE_CONFIGS[savedMode]) {
+        workspaceMode = savedMode;
+      }
+      applyThemeAndStyle();
+      renderProfileUI();
+      updateAuthUI();
+    }
+
+    function openProfilePopover() {
+      profileNameInput.value = profile.name || '';
+      profileRoleInput.value = profile.role || '';
+      profileAvatarUrlInput.value = profile.avatar?.startsWith('data:') ? '' : (profile.avatar || '');
+      profileAvatarFileInput.value = '';
+      styleSelect.value = backgroundStyle;
+      applyThemeAndStyle();
+      updateAuthUI();
+      profilePopover.classList.remove('hidden');
+      profileBtn.setAttribute('aria-expanded', 'true');
+      profileNameInput.focus();
+    }
+
+    function closeProfilePopover() {
+      profilePopover.classList.add('hidden');
+      profileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.querySelectorAll('.theme-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await setThemeMode(btn.dataset.themeValue);
+      });
+    });
+
+    styleSelect.addEventListener('change', async (e) => {
+      await setBackgroundStyle(e.target.value);
+    });
+
+    document.querySelectorAll('.workspace-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await switchWorkspaceMode(btn.dataset.mode);
+      });
+    });
+
+    profileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (profilePopover.classList.contains('hidden')) {
+        openProfilePopover();
+      } else {
+        closeProfilePopover();
+      }
+    });
+
+    document.getElementById('profileCancelBtn').addEventListener('click', closeProfilePopover);
+
+    document.addEventListener('click', (e) => {
+      if (!profilePopover.classList.contains('hidden') && !profilePopover.contains(e.target) && !profileBtn.contains(e.target)) {
+        closeProfilePopover();
+      }
+    });
+
+    profileAvatarFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        profile.avatar = String(reader.result || '');
+        profileAvatarUrlInput.value = '';
+        renderProfileUI();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    profileForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      profile.name = profileNameInput.value.trim() || 'Alkotó';
+      profile.role = profileRoleInput.value.trim() || '';
+      const urlVal = profileAvatarUrlInput.value.trim();
+      if (urlVal) {
+        profile.avatar = urlVal;
+      } else if (!profileAvatarFileInput.files?.[0] && !profile.avatar?.startsWith('data:')) {
+        profile.avatar = '';
+      }
+      renderProfileUI();
+      await saveProfileToSupabase();
+      closeProfilePopover();
+      notify('Profil mentve');
+    });
+
+    // Listen to Supabase session changes & load user data
+    if (sb) {
+      sb.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session?.user ?? null;
+        updateAuthUI();
+
+        if (currentUser) {
+          const { data: prof } = await sb
+            .from('profiles')
+            .select('*')
+            .eq('user_id', currentUser.id)
+            .maybeSingle();
+
+          if (prof) {
+            profile = {
+              name: prof.name || currentUser.user_metadata?.name || currentUser.email || 'Alkotó',
+              role: prof.role || '',
+              avatar: prof.avatar || '',
+            };
+            if (prof.theme_mode === 'light' || prof.theme_mode === 'dark') {
+              themeMode = prof.theme_mode;
+            }
+            if (VALID_STYLES.includes(prof.background_style)) {
+              backgroundStyle = prof.background_style;
+            }
+          } else {
+            profile = {
+              name: currentUser.user_metadata?.name || currentUser.email || 'Alkotó',
+              role: '',
+              avatar: '',
+            };
+          }
+
+          applyThemeAndStyle();
+          renderProfileUI();
+          await loadProjectsFromSupabase();
+        } else {
+          projects = [];
+          unifiedCalendarCache = [];
+          profile = { name: 'Alkotó', role: '', avatar: '' };
+          renderProfileUI();
+          renderFilterBars();
+          renderProjects();
+        }
+      });
+    }
+
+    // Initial boot
+    loadLocalUiPrefs();
+    updateWorkspaceChrome();
+    renderFilterBars();
+    renderProjects();
+  </script>
+</body>
+</html>
