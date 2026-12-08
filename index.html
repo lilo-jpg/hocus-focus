@@ -85,7 +85,7 @@
       --hf-border: #FBCFE8;
       --hf-accent: #E11D48;
       --hf-bg-image: url("./backgrouund/Anime.vil.jpg");
-      --hf-bg-veil: rgba(255, 241, 248, 0.5);
+      --hf-bg-veil: rgba(255, 241, 248, 0.01);
     }
     body[data-theme="dark"][data-style="nightcore"] {
       --hf-bg: #13061E;
@@ -95,7 +95,7 @@
       --hf-border: #4A156B;
       --hf-accent: #FF2E93;
       --hf-bg-image: url("./backgrouund/Anime.sot.jpg");
-      --hf-bg-veil: rgba(19, 6, 30, 0.5);
+      --hf-bg-veil: rgba(19, 6, 30, 0.01);
     }
 
     /* Line Art */
@@ -107,7 +107,7 @@
       --hf-border: #D4D4D8;
       --hf-accent: #18181B;
       --hf-bg-image: url("./backgrouund/Line.vilagos.jpg");
-      --hf-bg-veil: rgba(252, 251, 247, 0.5);
+      --hf-bg-veil: rgba(252, 251, 247, 0.01);
     }
     body[data-theme="dark"][data-style="line-art"] {
       --hf-bg: #111113;
@@ -117,7 +117,7 @@
       --hf-border: #27272A;
       --hf-accent: #E4E4E7;
       --hf-bg-image: url("./backgrouund/Line.sot.jpg");
-      --hf-bg-veil: rgba(17, 17, 19, 0.5);
+      --hf-bg-veil: rgba(17, 17, 19, 0.01);
     }
 
     /* Y2K */
@@ -129,7 +129,7 @@
       --hf-border: #C7D2FE;
       --hf-accent: #EC4899;
       --hf-bg-image: url("./backgrouund/Y2k.vil.jpg");
-      --hf-bg-veil: rgba(244, 247, 255, 0.5);
+      --hf-bg-veil: rgba(244, 247, 255, 0.01);
     }
     body[data-theme="dark"][data-style="y2k"] {
       --hf-bg: #0B091A;
@@ -139,7 +139,7 @@
       --hf-border: #3B2F63;
       --hf-accent: #F472B6;
       --hf-bg-image: url("./backgrouund/Y2k.sot.jpg");
-      --hf-bg-veil: rgba(11, 9, 26, 0.5);
+      --hf-bg-veil: rgba(11, 9, 26, 0.01);
     }
 
     /* Cybersigilism */
@@ -151,7 +151,7 @@
       --hf-border: #CBD5E1;
       --hf-accent: #0284C7;
       --hf-bg-image: url("./backgrouund/Cyber.vil.jpg");
-      --hf-bg-veil: rgba(243, 244, 248, 0.5);
+      --hf-bg-veil: rgba(243, 244, 248, 0.01);
     }
     body[data-theme="dark"][data-style="cybersigilism"] {
       --hf-bg: #07090F;
@@ -161,7 +161,7 @@
       --hf-border: #1E293B;
       --hf-accent: #38BDF8;
       --hf-bg-image: url("./backgrouund/Cyber.sotet.jpg");
-      --hf-bg-veil: rgba(7, 9, 15, 0.5);
+      --hf-bg-veil: rgba(7, 9, 15, 0.01);
     }
 
     /* Magyar népmesék */
@@ -173,7 +173,7 @@
       --hf-border: #FCD34D;
       --hf-accent: #DC2626;
       --hf-bg-image: url("./backgrouund/M.n.vilagos.jpg");
-      --hf-bg-veil: rgba(255, 249, 235, 0.5);
+      --hf-bg-veil: rgba(255, 249, 235, 0.01);
     }
     body[data-theme="dark"][data-style="magyar-nepmesek"] {
       --hf-bg: #1A0E0A;
@@ -183,7 +183,7 @@
       --hf-border: #78350F;
       --hf-accent: #F97316;
       --hf-bg-image: url("./backgrouund/M.n.sotet.jpg");
-      --hf-bg-veil: rgba(26, 14, 10, 0.5);
+      --hf-bg-veil: rgba(26, 14, 10, 0.01);
     }
 
     body {
@@ -2685,6 +2685,7 @@
         const isDone = proj.status === 'Done';
         const isConfirmingDelete = pendingDeleteId === proj.id;
         const isConfirmingPhotoDelete = pendingDeleteId === `card-photo-${proj.id}`;
+        const isHighlighted = spotlightId === proj.id;
 
         const showGiftTag = workspaceMode === 'hobby' && proj.isGift;
         const giftBadge = showGiftTag
