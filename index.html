@@ -3608,8 +3608,6 @@
     const profilePopover = document.getElementById('profilePopover');
     const profileForm = document.getElementById('profileForm');
     const profileNameInput = document.getElementById('profileNameInput');
-    const profileRoleInput = document.getElementById('profileRoleInput');
-    const profileAvatarUrlInput = document.getElementById('profileAvatarUrlInput');
     const profileAvatarFileInput = document.getElementById('profileAvatarFileInput');
     const styleSelect = document.getElementById('styleSelect');
 
@@ -3674,8 +3672,6 @@
 
     function openProfilePopover() {
       profileNameInput.value = profile.name || '';
-      profileRoleInput.value = profile.role || '';
-      profileAvatarUrlInput.value = profile.avatar?.startsWith('data:') ? '' : (profile.avatar || '');
       profileAvatarFileInput.value = '';
       styleSelect.value = backgroundStyle;
       applyThemeAndStyle();
@@ -3729,7 +3725,6 @@
       const reader = new FileReader();
       reader.onload = () => {
         profile.avatar = String(reader.result || '');
-        profileAvatarUrlInput.value = '';
         renderProfileUI();
       };
       reader.readAsDataURL(file);
@@ -3738,13 +3733,9 @@
     profileForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       profile.name = profileNameInput.value.trim() || 'Alkotó';
-      profile.role = profileRoleInput.value.trim() || '';
-      const urlVal = profileAvatarUrlInput.value.trim();
-      if (urlVal) {
-        profile.avatar = urlVal;
-      } else if (!profileAvatarFileInput.files?.[0] && !profile.avatar?.startsWith('data:')) {
-        profile.avatar = '';
-      }
+      if (!profileAvatarFileInput.files?.[0] && !profile.avatar?.startsWith('data:')){
+	   profile.avatar='';
+	  }
       renderProfileUI();
       await saveProfileToSupabase();
       closeProfilePopover();
